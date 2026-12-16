@@ -1,1 +1,122 @@
-[]
+[
+  {
+    "src": "public/screens/energy/dashboard.png",
+    "out": "public/screens/energy/dashboard",
+    "widths": [
+      1440,
+      800
+    ]
+  },
+  {
+    "src": "public/screens/energy/deliveries.png",
+    "out": "public/screens/energy/deliveries",
+    "widths": [
+      1440,
+      800
+    ]
+  },
+  {
+    "src": "public/screens/energy/depot.png",
+    "out": "public/screens/energy/depot",
+    "widths": [
+      1440,
+      800
+    ]
+  },
+  {
+    "src": "public/screens/energy/reports.png",
+    "out": "public/screens/energy/reports",
+    "widths": [
+      1440,
+      800
+    ]
+  },
+  {
+    "src": "public/screens/energy/shift-close.png",
+    "out": "public/screens/energy/shift-close",
+    "widths": [
+      1440,
+      800
+    ]
+  },
+  {
+    "src": "public/screens/shop/customer-debt.png",
+    "out": "public/screens/shop/customer-debt",
+    "widths": [
+      1440,
+      800
+    ]
+  },
+  {
+    "src": "public/screens/shop/dashboard.png",
+    "out": "public/screens/shop/dashboard",
+    "widths": [
+      1440,
+      800
+    ]
+  },
+  {
+    "src": "public/screens/shop/reports.png",
+    "out": "public/screens/shop/reports",
+    "widths": [
+      1440,
+      800
+    ]
+  },
+  {
+    "src": "public/screens/shop/sale.png",
+    "out": "public/screens/shop/sale",
+    "widths": [
+      1440,
+      800
+    ]
+  },
+  {
+    "src": "public/screens/shop/stock.png",
+    "out": "public/screens/shop/stock",
+    "widths": [
+      1440,
+      800
+    ]
+  },
+  {
+    "src": "public/screens/restaurant/dashboard.png",
+    "out": "public/screens/restaurant/dashboard",
+    "widths": [
+      1440,
+      800
+    ]
+  },
+  {
+    "src": "public/screens/restaurant/kitchen.png",
+    "out": "public/screens/restaurant/kitchen",
+    "widths": [
+      1440,
+      800
+    ]
+  },
+  {
+    "src": "public/screens/restaurant/order.png",
+    "out": "public/screens/restaurant/order",
+    "widths": [
+      1440,
+      800
+    ]
+  },
+  {
+    "src": "public/screens/restaurant/reports.png",
+    "out": "public/screens/restaurant/reports",
+    "widths": [
+      1440,
+      800
+    ]
+  },
+  {
+    "src": "public/screens/restaurant/tables.png",
+    "out": "public/screens/restaurant/tables",
+    "widths": [
+      1440,
+      800
+    ]
+  }
+]
