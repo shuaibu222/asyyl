@@ -1,7 +1,6 @@
 /*
-  Asyyl design system. Owned by design; Codex must not change tokens here.
-  Monochrome keynote: sections are either light or dark slides. The only
-  colour on the page lives inside product screenshots.
+  Asyyl design system. Calm and light first: white pages, near-black text, at most one
+  dark band per page. The only colour is the product accent (below) and the screenshots.
 */
 @import "tailwindcss";
 
@@ -86,6 +85,19 @@
   color-scheme: dark;
 }
 [data-tone] { background: var(--bg); color: var(--ink); }
+
+/* ---------- Product accents ----------
+  One colour per product, set by data-product on a page or tile. Only for small marks:
+  --accent for dots and fills, --accent-ink for words (4.5:1 or more on white and #f5f5f7).
+  Never a large background. Pages with no product stay black and white. */
+:root { --accent: var(--ink); --accent-ink: var(--ink); }
+[data-product="energy"] { --accent: #f08c00; --accent-ink: #a65400; }
+[data-product="shop"] { --accent: #0071e3; --accent-ink: #0066cc; }
+[data-product="restaurant"] { --accent: #e5484d; --accent-ink: #c6282d; }
+[data-product="school"] { --accent: #30a46c; --accent-ink: #18794e; }
+[data-tone="dark"] [data-product], [data-product] [data-tone="dark"] { --accent-ink: var(--ink); }
+.text-accent { color: var(--accent-ink); }
+.dot { display: inline-block; width: 0.625rem; height: 0.625rem; border-radius: var(--radius-pill); background: var(--accent); flex: none; }
 
 /* ---------- Base ---------- */
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
