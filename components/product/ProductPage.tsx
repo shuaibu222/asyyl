@@ -4,22 +4,14 @@ import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Headline } from "@/components/ui/Heading";
-import { headlineGroups } from "@/components/ui/headline";
 import { Lead } from "@/components/ui/Lead";
 import { Reveal } from "@/components/ui/Reveal";
 import { Shot, shotSizes } from "@/components/ui/Shot";
 import { Slide } from "@/components/ui/Slide";
-import { LedgerCount } from "@/components/product/LedgerCount";
-import { TypedSearch } from "@/components/product/TypedSearch";
 
 type ProductPageProps = {
   product: Product;
 };
-
-function Signature({ product }: ProductPageProps) {
-  if (product.id === "bms") return <LedgerCount />;
-  return <TypedSearch label={product.moments[0].title} />;
-}
 
 export function ProductPage({ product }: ProductPageProps) {
   return (
@@ -39,11 +31,7 @@ export function ProductPage({ product }: ProductPageProps) {
             <div className="mx-auto grid w-full min-w-0 max-w-5xl justify-items-center gap-7">
               <Eyebrow>{product.kicker}</Eyebrow>
               <h1 className="text-hero -mx-gutter w-screen min-w-0 md:mx-0 md:w-full lg:max-w-4xl">
-                <Reveal as="span" stagger={0.08} duration={0.9} immediate className="inline">
-                  {headlineGroups(product.hero.headline).map((group) => (
-                    <span key={group} className="inline-block">{group}</span>
-                  ))}
-                </Reveal>
+                {product.hero.headline}
               </h1>
               <Reveal delay={0.3} y={0} immediate>
                 <Lead className="mx-auto">{product.hero.lead}</Lead>
@@ -69,7 +57,6 @@ export function ProductPage({ product }: ProductPageProps) {
                   <p className="text-[var(--ink-2)]">{moment.body}</p>
                 </Reveal>
                 <Reveal delay={0.06} className={`grid gap-5 lg:col-span-7 ${visualOrder}`}>
-                  {index === 0 ? <Signature product={product} /> : null}
                   <Shot shot={moment.shot} />
                 </Reveal>
               </Container>

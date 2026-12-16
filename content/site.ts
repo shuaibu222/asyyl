@@ -1,52 +1,70 @@
 // Single source of truth for brand, contact and global copy.
-// Every page reads from here. Nothing in components is hardcoded.
+// Every page reads from here. Components hold no words.
+
+const whatsappNumber = "2348144045309";
+
+/** A wa.me link with a ready message, so the customer only presses send. */
+export function whatsappLink(message: string) {
+  return `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+}
 
 export const site = {
   name: "Asyyl",
-  legalName: "Asyyl",
-  tagline: "Software that works when the internet doesn't.",
+  legalName: "Asyyl Technologies",
+  tagline: "Software that keeps working, even when the internet does not.",
   description:
-    "Asyyl builds offline school and business systems for Nigeria. Installed on your own computer, trained by the person who built it.",
+    "Asyyl Technologies builds Windows apps for filling stations, shops, restaurants and schools. They work fully offline and keep a safe copy in Asyyl Cloud.",
   url: "https://asyyl.com",
   locale: "en-NG",
   city: "Kano",
   country: "Nigeria",
   founder: {
     name: "Shuaibu Abdulkadir",
-    role: "Founder and consultant",
+    role: "Founder",
     photo: "/people/shuaibu.jpg",
     github: "https://github.com/shuaibu222",
   },
   contact: {
-    whatsapp: "2348144045309",
     whatsappDisplay: "0814 404 5309",
-    whatsappUrl:
-      "https://wa.me/2348144045309?text=" +
-      encodeURIComponent("Hello Shuaibu, I saw asyyl.com and I want to talk about "),
+    whatsappUrl: whatsappLink("Hello Asyyl, I saw asyyl.com and I want to talk about "),
     phone: "+2348144045309",
     phoneDisplay: "0814 404 5309",
     email: "asyylsms@gmail.com",
   },
-  navMenu: { open: "Open menu", close: "Close menu" },
+  navMenu: { open: "Open menu", close: "Close menu", label: "Main" },
   nav: [
-    { label: "Asyyl SMS", href: "/sms" },
-    { label: "Asyyl BMS", href: "/bms" },
-    { label: "Services", href: "/services" },
-    { label: "Contact", href: "/contact" },
+    { label: "Cloud", href: "/cloud/" },
+    { label: "Energy", href: "/energy/" },
+    { label: "Shop", href: "/shop/" },
+    { label: "Restaurant", href: "/restaurant/" },
+    { label: "School", href: "/school/" },
+    { label: "About", href: "/about/" },
   ],
   cta: {
-    primary: { label: "Message me on WhatsApp", href: "whatsapp" as const },
-    secondary: { label: "See the products", href: "/#products" },
+    primary: { label: "Talk to us on WhatsApp", short: "WhatsApp", href: "whatsapp" as const },
   },
   footer: {
-    comingSoon: "Also in the workshop: Asyyl Equity, Asyyl Books, Asyyl Property.",
-    copyright: `© ${new Date().getFullYear()} Asyyl, Kano, Nigeria.`,
-    links: [
-      { label: "Asyyl SMS", href: "/sms" },
-      { label: "Asyyl BMS", href: "/bms" },
-      { label: "Services", href: "/services" },
-      { label: "Contact", href: "/contact" },
-      { label: "GitHub", href: "https://github.com/shuaibu222", external: true },
+    groups: [
+      {
+        title: "Products",
+        links: [
+          { label: "Asyyl Cloud", href: "/cloud/" },
+          { label: "Asyyl Energy", href: "/energy/" },
+          { label: "Asyyl Shop", href: "/shop/" },
+          { label: "Asyyl Restaurant", href: "/restaurant/" },
+          { label: "Asyyl School", href: "/school/" },
+        ],
+      },
+      {
+        title: "Company",
+        links: [
+          { label: "About", href: "/about/" },
+          { label: "Contact", href: "/contact/" },
+          { label: "Privacy", href: "/privacy/" },
+        ],
+      },
     ],
+    line: "Windows apps that work offline. Kept safe in Asyyl Cloud.",
+    copyright: `© ${new Date().getFullYear()} Asyyl Technologies. Kano, Nigeria.`,
   },
 } as const;

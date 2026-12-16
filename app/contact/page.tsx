@@ -7,10 +7,9 @@ import { Slide } from "@/components/ui/Slide";
 import { contact } from "@/content/contact";
 import { site } from "@/content/site";
 
-const contactTitle = site.nav.find((item) => item.href === "/contact")!.label;
 
 export const metadata: Metadata = {
-  title: contactTitle,
+  title: contact.title,
   description: site.description,
 };
 

@@ -69,13 +69,13 @@ export function Nav() {
 
   return (
     <header
-      data-tone={open ? "dark" : tone}
+      data-tone={open ? "light" : tone}
       className="sticky top-0 z-50 h-14 border-b border-[var(--line)] bg-[var(--bg)]"
     >
       <Container className="flex h-full items-center justify-between gap-6">
         <a href="/" className="relative z-[60] flex min-h-11 items-center gap-3 font-display font-semibold">
           <img
-            src={open || tone === "dark" ? "/brand/asyyl-mark-white.svg" : "/brand/asyyl-mark.svg"}
+            src={!open && tone === "dark" ? "/brand/asyyl-mark-white.svg" : "/brand/asyyl-mark.svg"}
             alt=""
             width="28"
             height="24"
@@ -84,14 +84,14 @@ export function Nav() {
           <span>{site.name}</span>
         </a>
 
-        <nav className="hidden items-center gap-7 lg:flex" aria-label={site.name}>
+        <nav className="hidden items-center gap-7 lg:flex" aria-label={site.navMenu.label}>
           {site.nav.map((item) => (
             <a key={item.href} href={item.href} className="flex min-h-11 items-center text-small">
               {item.label}
             </a>
           ))}
           <Button variant="primary" href={site.cta.primary.href} className="btn-sm">
-            {site.cta.primary.label}
+            {site.cta.primary.short}
           </Button>
         </nav>
 
@@ -116,10 +116,10 @@ export function Nav() {
         <div
           ref={menuRef}
           id="mobile-navigation"
-          data-tone="dark"
+          data-tone="light"
           className="fixed inset-0 z-[55] flex min-h-[100svh] items-center bg-[var(--bg)] px-gutter pt-14"
         >
-          <nav className="w-full" aria-label={site.name}>
+          <nav className="w-full" aria-label={site.navMenu.label}>
             <ul className="grid gap-2">
               {site.nav.map((item) => (
                 <li key={item.href}>
