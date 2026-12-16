@@ -6,6 +6,9 @@ import { whatsappLink } from "@/content/site";
 
 export type Shot = { base: string; alt: string; width: number; height: number };
 
+/** A screenshot in public/screens/<path>, made by scripts/prepare-images.mjs from a 2880x1800 original. */
+const screen = (path: string, alt: string): Shot => ({ base: `/screens/${path}`, alt, width: 2880, height: 1800 });
+
 export type ProductId = "energy" | "shop" | "restaurant" | "school";
 
 export type Product = {
@@ -44,23 +47,28 @@ export const products: Record<ProductId, Product> = {
     hero: {
       headline: "Every litre. Every naira. Every shift.",
       lead: "Tanks, pumps, trips and money for depots and filling stations. On your own computer, with or without internet.",
+      shot: screen("energy/dashboard", "Station dashboard: sales today, profit, cash short and tank levels"),
     },
     moments: [
       {
         title: "Close every shift with the right numbers.",
         body: "Pump readings, attendants and cash, shift by shift. A shortage shows at once.",
+        shot: screen("energy/shift-close", "Closing a shift: pump meters, litres sold and money handed in per attendant"),
       },
       {
         title: "Know what is in every tank.",
         body: "Deliveries, sales and losses in litres, tank by tank.",
+        shot: screen("energy/deliveries", "Fuel deliveries: waybill litres against what the tank received, and litres lost"),
       },
       {
         title: "Every trip, from depot to station.",
         body: "Plan the trip, load, deliver. A trip is cancelled or corrected only with a reason.",
+        shot: screen("energy/depot", "Depot dashboard: trucks on the road, tank stock and 30-day profit"),
       },
       {
         title: "A record nobody can quietly change.",
         body: "Every action is saved as a line that cannot be edited. A fix is a new line: who, when and why.",
+        shot: screen("energy/reports", "Station report: net profit, profit on fuel and cash short by day"),
       },
     ],
     modules: [
@@ -91,23 +99,28 @@ export const products: Record<ProductId, Product> = {
     hero: {
       headline: "Know where your shop makes money.",
       lead: "Sales, stock, debts and money in one app. Plain words. No accounting terms.",
+      shot: screen("shop/dashboard", "Sales today, profit, customer debts, and this week against last"),
     },
     moments: [
       {
         title: "Sell in seconds.",
         body: "Walk-in or customer. Cash, POS or bank. Pay now or pay later.",
+        shot: screen("shop/sale", "New sale: products on the left, the current sale and payment on the right"),
       },
       {
         title: "Stock cannot quietly disappear.",
         body: "Every stock change needs a reason. A count that does not match asks why, product by product.",
+        shot: screen("shop/stock", "Stock list: what the shop has, selling price, cost and profit per product"),
       },
       {
         title: "Every debt in one place.",
         body: "What customers owe you, and what you owe suppliers. Print a statement in one click.",
+        shot: screen("shop/customer-debt", "A customer page: debt now, credit left and the full statement"),
       },
       {
         title: "Is this week better than last week?",
         body: "Your strongest and weakest products, and what the business is worth since day one.",
+        shot: screen("shop/reports", "Profit after costs, money in and out, what is doing better or weaker"),
       },
     ],
     modules: [
@@ -139,23 +152,28 @@ export const products: Record<ProductId, Product> = {
     hero: {
       headline: "From the order to the kitchen to the bill.",
       lead: "Orders, tables, kitchen and stock in one app. Fast at the counter. Clear in the kitchen.",
+      shot: screen("restaurant/dashboard", "Sales today, sales by hour, best sellers and tables"),
     },
     moments: [
       {
         title: "Take an order in seconds.",
         body: "Dine-in, takeaway or delivery. Extras on every plate.",
+        shot: screen("restaurant/order", "Taking an order: menu on the left, the table's order and total on the right"),
       },
       {
         title: "The kitchen sees every order.",
         body: "Each order has its place on the kitchen board. A late order shows in red.",
+        shot: screen("restaurant/kitchen", "Kitchen board: new, preparing and ready orders per table"),
       },
       {
         title: "Every table knows its bill.",
         body: "Dine-in pays after eating. One table can pay as separate bills.",
+        shot: screen("restaurant/tables", "Tables: who is seated, open bills and what each table owes"),
       },
       {
         title: "Stock follows every plate.",
         body: "Each sale takes its ingredients from stock. A cancelled order puts them back.",
+        shot: screen("restaurant/reports", "Sales, food cost, profit and how customers pay"),
       },
     ],
     modules: [
