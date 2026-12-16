@@ -43,6 +43,11 @@ export const site = {
   cta: {
     primary: { label: "Talk to us on WhatsApp", short: "WhatsApp", href: "whatsapp" as const },
   },
+  notFound: {
+    headline: "This page is not here.",
+    body: "It may have moved. Start again from the home page.",
+    home: "Go to the home page",
+  },
   footer: {
     groups: [
       {

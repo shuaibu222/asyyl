@@ -1,19 +1,16 @@
-// Contact page copy. The page is one dark slide: headline, WhatsApp, call, email, place, next steps.
+// Contact page copy. WhatsApp first; phone and email under it.
 
 export const contact = {
   title: "Contact",
-  headline: "Talk to Shuaibu.",
-  lead: "One message. I reply myself, usually the same day.",
-  whatsappLabel: "Message me on WhatsApp",
+  description: "Talk to Asyyl Technologies on WhatsApp, by phone or by email. Kano, Nigeria.",
+  headline: "Talk to us.",
+  lead: "WhatsApp is the fastest way. We usually reply the same day.",
+  whatsappLabel: "Talk to us on WhatsApp",
   callLabel: "Call",
   emailLabel: "Email",
   place: "Kano, Nigeria",
-  next: {
-    heading: "What happens next",
-    steps: [
-      "I reply myself.",
-      "We agree a visit date.",
-      "You see it running on your data before you decide.",
-    ],
+  tell: {
+    heading: "Tell us three things",
+    items: ["Your business", "How big it is", "Your town"],
   },
 } as const;
