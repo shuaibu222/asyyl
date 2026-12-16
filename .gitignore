@@ -37,3 +37,6 @@ next-env.d.ts
 
 # Raw capture sources, not shipped
 assets/raw/
+
+# screenshot originals (kept locally, site uses AVIF/WebP)
+/public/screens/*/*.png
