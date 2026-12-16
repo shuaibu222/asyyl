@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 
 type SlideProps = {
   children: ReactNode;
-  tone: "light" | "dark";
+  tone: "light" | "grey" | "dark";
   id?: string;
   className?: string;
 };

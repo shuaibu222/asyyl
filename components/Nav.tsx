@@ -22,7 +22,7 @@ export function Nav() {
       (entries) => {
         const active = entries.find((entry) => entry.isIntersecting);
         const nextTone = active?.target.getAttribute("data-tone");
-        if (nextTone === "light" || nextTone === "dark") setTone(nextTone);
+        if (nextTone) setTone(nextTone === "dark" ? "dark" : "light");
       },
       { rootMargin: "-55px 0px -" + bottomMargin + "px 0px", threshold: 0 },
     );

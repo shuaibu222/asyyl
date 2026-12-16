@@ -1,131 +1,210 @@
-// Product pages. One template (ProductPage) renders both from this data.
-// Facts are sourced from each product's repo docs; do not invent numbers.
+// Product pages. One template (components/product/ProductPage) renders every product from this data.
+// A new product = one new entry here + its accent in app/globals.css. No new page file.
+// Facts come from each app's own PROGRESS.md. Do not invent numbers or features.
+
+import { whatsappLink } from "@/content/site";
 
 export type Shot = { base: string; alt: string; width: number; height: number };
 
+export type ProductId = "energy" | "shop" | "restaurant" | "school";
+
 export type Product = {
-  id: "sms" | "bms";
+  id: ProductId;
   name: string;
-  kicker: string;
-  hero: { headline: string; lead: string; shot: Shot };
-  moments: { title: string; body: string; shot: Shot }[];
+  /** ready = on sale. soon = shown, not yet on sale (no screenshots, no questions). */
+  status: "ready" | "soon";
+  /** One line for tiles and the page eyebrow: who it is for. */
+  for: string;
+  hero: { headline: string; lead: string; shot?: Shot };
+  moments: { title: string; body: string; shot?: Shot }[];
   modules: { title: string; items: string[] }[];
-  delivery: { title: string; body: string }[];
+  /** How the yearly licence is sized for this product. */
+  sizeUnit: string;
   faq: { q: string; a: string }[];
-  cta: { headline: string; body: string };
+  cta: { headline: string; body: string; label: string; whatsapp: string };
 };
 
-export const products: Record<Product["id"], Product> = {
-  sms: {
-    id: "sms",
-    name: "Asyyl SMS",
-    kicker: "School management, offline",
+/** Words the product template needs that are the same for every product. */
+export const productPage = {
+  soon: "Coming soon",
+  modules: { ready: "What is inside", soon: "What it will do" },
+  faq: "Questions",
+  screenComing: "Screenshot coming",
+} as const;
+
+const backupAnswer =
+  "Every day it makes a backup on the computer, and copies it to your USB drive when you shut down. When there is internet, a copy also goes to Asyyl Cloud.";
+
+export const products: Record<ProductId, Product> = {
+  energy: {
+    id: "energy",
+    name: "Asyyl Energy",
+    status: "ready",
+    for: "Depots, filling stations and CNG.",
     hero: {
-      headline: "The whole school office. One computer.",
-      lead:
-        "Students, fees, results, report sheets, payroll. Installed on your own PC, working with no internet, printing on the printer you already have.",
-      shot: { base: "/screens/sms/dashboard", alt: "Asyyl SMS dashboard", width: 1440, height: 900 },
+      headline: "Every litre. Every naira. Every shift.",
+      lead: "Tanks, pumps, trips and money for depots and filling stations. On your own computer, with or without internet.",
     },
     moments: [
       {
-        title: "Find any student in a second.",
-        body: "Type a name or admission number. Search covers 1,120 students without a pause.",
-        shot: { base: "/screens/sms/search", alt: "Student directory search finding Habibu in a second", width: 1440, height: 900 },
+        title: "Close every shift with the right numbers.",
+        body: "Pump readings, attendants and cash, shift by shift. A shortage shows at once.",
       },
       {
-        title: "A receipt the parent trusts.",
-        body: "A5 for the file, 80mm thermal for the counter. Numbered, signed, with a real naira sign.",
-        shot: { base: "/screens/sms/receipt-a5", alt: "A5 school fee receipt", width: 700, height: 993 },
+        title: "Know what is in every tank.",
+        body: "Deliveries, sales and losses in litres, tank by tank.",
       },
       {
-        title: "Report sheets that fit 14 subjects on one A4.",
-        body: "Watermarked DRAFT until every subject is approved. Then issued, once, correctly.",
-        shot: { base: "/screens/sms/report-sheet", alt: "Approved student report sheet", width: 1440, height: 900 },
+        title: "Every trip, from depot to station.",
+        body: "Plan the trip, load, deliver. A trip is cancelled or corrected only with a reason.",
       },
       {
-        title: "Promotion you can review before it happens.",
-        body: "Preview the whole class, mark exceptions, confirm. Restore if a mistake slips through.",
-        shot: { base: "/screens/sms/promotion", alt: "Class promotion preview for Primary 6 into JSS 1", width: 1440, height: 900 },
+        title: "A record nobody can quietly change.",
+        body: "Every action is saved as a line that cannot be edited. A fix is a new line: who, when and why.",
       },
     ],
     modules: [
-      { title: "School office", items: ["Students, guardians, sections and classes", "Sessions and terms", "Excel import with preview before anything is saved", "Templates built from your own class and subject lists"] },
-      { title: "Academics", items: ["Exam setup: score limits, grade scale, comments", "Manual entry or Excel result upload", "Per-subject approval before a sheet is issued", "Report sheets as A4 PDF", "Class promotion with preview and exceptions", "WAEC and NECO payments"] },
-      { title: "Fees and finance", items: ["Per-class term charges, scholarships, exemptions", "School fees, PTA, WAEC/NECO, other income", "A5 and 80mm thermal receipts", "Student statements and outstanding balances", "Expenses and daily close: a sealed day blocks new payments", "Finance-only mode for a separate bursary"] },
-      { title: "HRM", items: ["Employees and staff groups", "Payroll posted straight to finance", "Loans and advances with schedules"] },
-      { title: "Control", items: ["Users and roles: the exam officer cannot see finance", "School identity: crest, signature, accent colour", "Modules on or off", "Backup and restore", "Dark mode, phone and tablet layouts"] },
+      { title: "Filling station", items: ["Tanks and pumps", "Shifts and attendants", "Meter readings", "Shortages and losses"] },
+      { title: "Depot", items: ["Suppliers and tanks", "Trips and transport", "Sales and diesel", "Advances"] },
+      { title: "Owner", items: ["All your sites in one place", "Staff and PINs for every site", "Setup for each site", "Daily backup to USB"] },
     ],
-    delivery: [
-      { title: "One installer", body: "A single Windows file installs and upgrades in place. Your records live outside the program folder and survive every update." },
-      { title: "No internet", body: "Everything runs on the computer in your office. The browser opens to the app on its own." },
-      { title: "One computer or a whole office", body: "Run it on one PC, or host it on one and let the bursary and exam office connect over the school LAN." },
-      { title: "Licensed to your machine", body: "Send me the Installation ID from the activation screen. I send back your licence file. That is the whole process." },
-    ],
+    sizeUnit: "per station or depot",
     faq: [
-      { q: "Does it need internet?", a: "No. It installs on your computer and works with none. Nothing about your school leaves the building." },
-      { q: "What about the records we already have in Excel?", a: "They come in through an import with a preview. You see exactly what will be saved before it is saved. The import templates are built from your own class and subject lists." },
-      { q: "Can several offices use it at once?", a: "Yes. One PC hosts, the others connect over the school network. Or run separate offices with printed handoffs if there is no network." },
-      { q: "Which printers work?", a: "Any printer for A4 report sheets and A5 receipts. Any 80mm thermal printer for counter receipts." },
-      { q: "What computer do we need?", a: "A Windows 10 or 11 PC, 64-bit. No admin rights, no Java, no setup beyond the installer." },
-      { q: "What happens to our data if the computer dies?", a: "Backups are one click from the maintenance panel and restore is the same. I show your admin how to keep a copy on a USB drive during training." },
-      { q: "How is it licensed?", a: "One licence per computer, bound to that machine. There is no subscription that can lapse." },
+      { q: "Does it need internet?", a: "No. It works fully offline. When there is internet, it sends a copy to Asyyl Cloud by itself." },
+      { q: "I have a depot and stations. One app?", a: "Yes. Each place is a site in the same app, and the owner sees all of them." },
+      { q: "Does it work for CNG?", a: "CNG stations are being added now. Talk to us and we will tell you when it is ready for your place." },
+      { q: "What if the computer dies?", a: backupAnswer },
     ],
-    cta: { headline: "See it on your own school's data.", body: "Send me one term's Excel sheets and I will show you the school running before you decide." },
+    cta: {
+      headline: "See it on your own station.",
+      body: "We come to you and show it working. Then you decide.",
+      label: "Talk to us on WhatsApp",
+      whatsapp: whatsappLink("Hello Asyyl, I want to see Asyyl Energy for my business."),
+    },
   },
 
-  bms: {
-    id: "bms",
-    name: "Asyyl BMS",
-    kicker: "Point of sale and accounting, offline",
+  shop: {
+    id: "shop",
+    name: "Asyyl Shop",
+    status: "ready",
+    for: "Shops, supermarkets and wholesalers.",
     hero: {
-      headline: "A shop system whose books balance.",
-      lead:
-        "Sales, stock, customers and a full double-entry ledger in one offline installer. Built for pharmacies, agrovets and shops that close the day properly.",
-      shot: { base: "/screens/bms/dashboard-light", alt: "Asyyl BMS dashboard", width: 1440, height: 900 },
+      headline: "Know where your shop makes money.",
+      lead: "Sales, stock, debts and money in one app. Plain words. No accounting terms.",
     },
     moments: [
       {
-        title: "The ledger reconciles. Every day. To the naira.",
-        body: "Six months of simulated trading, 376 invoices: debits equalled credits at ₦427,763,462.00 across 4,275 entries. Not once off. Every month.",
-        shot: { base: "/screens/bms/ledger-light", alt: "Main ledger with daily cash, transfer, POS and purchase columns", width: 1440, height: 900 },
+        title: "Sell in seconds.",
+        body: "Walk-in or customer. Cash, POS or bank. Pay now or pay later.",
       },
       {
-        title: "Sell in three taps. Print, or send by WhatsApp.",
-        body: "Cash, transfer, POS, or split. Walk-in or customer account. Thermal receipt, or a receipt sent to the customer's phone.",
-        shot: { base: "/screens/bms/pos-cart-light", alt: "New sale with a cart of items", width: 1440, height: 900 },
+        title: "Stock cannot quietly disappear.",
+        body: "Every stock change needs a reason. A count that does not match asks why, product by product.",
       },
       {
-        title: "Trial balance with the verdict first.",
-        body: "Balanced or not, in the first line. Then the detail.",
-        shot: { base: "/screens/bms/trial-balance-light", alt: "Trial balance page", width: 1440, height: 900 },
+        title: "Every debt in one place.",
+        body: "What customers owe you, and what you owe suppliers. Print a statement in one click.",
       },
       {
-        title: "Backed up at 22:00 every night. Verified.",
-        body: "If the PC was off, it catches up on the next launch. Copy to USB is one button.",
-        shot: { base: "/screens/bms/products-light", alt: "Products list with a low-stock item", width: 1440, height: 900 },
+        title: "Is this week better than last week?",
+        body: "Your strongest and weakest products, and what the business is worth since day one.",
       },
     ],
     modules: [
-      { title: "Sales", items: ["Cash, transfer, POS and split payments", "Walk-in or customer account", "Discounts, returns, void with reason", "Thermal receipt and WhatsApp share"] },
-      { title: "Inventory", items: ["Cost, price, reorder level, expiry, batch, NAFDAC number", "Restock and purchase records", "Low-stock alerts the moment they happen", "Excel import, products PDF", "Credit and debit notes, returns to supplier"] },
-      { title: "Customers", items: ["Accounts, deposits and payments", "Statements and debtors list", "Opening balances from Excel"] },
-      { title: "Accounting", items: ["Main ledger: daily cash, transfer, POS, purchases", "Monthly summaries, gross and net profit", "Double-entry trial balance", "Expenses, suspense for unidentified payments", "Supplier payables"] },
-      { title: "Staff and control", items: ["Staff records, loans and advances, salaries with deductions", "Users, roles and permissions", "Reports to PDF and Excel", "Developer panel: backup now, copy to USB, verify backup, ledger rebuild"] },
+      { title: "Selling", items: ["Cash, POS and bank", "Retail and wholesale prices", "80 mm receipts", "Undo only with a reason"] },
+      { title: "Stock", items: ["Cartons and pieces", "Purchases and suppliers", "Counts and losses with reasons", "Price changes show the profit"] },
+      { title: "Money", items: ["Customer debts", "Debts to suppliers", "Expenses", "A daily check"] },
+      { title: "Owner", items: ["This week against last week", "The business since day one", "Months that lock by themselves", "Alerts for what needs you"] },
     ],
-    delivery: [
-      { title: "One installer, 155 MB", body: "Installs and updates from the same file. No admin rights, no Java, no internet." },
-      { title: "Install day, done properly", body: "Business details, your admin password, the first backup, and a printed recovery sheet you keep in the drawer." },
-      { title: "Your shop stays yours", body: "The vendor account is claimed on install day and cannot be locked out. Your data lives on your computer." },
-      { title: "Licensed to your machine", body: "One licence per PC. Send the Installation ID, receive the licence file." },
-    ],
+    sizeUnit: "per branch",
     faq: [
-      { q: "Does it need internet?", a: "No. Everything runs on the shop computer. Email and WhatsApp receipts use the internet only when you choose to send one." },
-      { q: "We already have stock in Excel.", a: "Import it with a preview. Opening balances for customers come in the same way." },
-      { q: "Can it run on more than one till?", a: "Today it runs on one computer per shop. Multi-PC LAN mode is in testing with a client in Kaduna." },
-      { q: "What if the PC is off for a month?", a: "The ledger catches up with no day limit, and the missed backups run on the next launch." },
-      { q: "What computer do we need?", a: "Windows 10 or 11, 64-bit. A thermal printer if you want counter receipts." },
-      { q: "How is it licensed?", a: "One licence per computer, bound to that machine. No subscription." },
+      { q: "Does it need internet?", a: "No. It works fully offline. When there is internet, it sends a copy to Asyyl Cloud by itself." },
+      { q: "We sell in cartons and in pieces.", a: "Each product can have a small unit and a big unit, with its own price." },
+      { q: "Can my staff hide a loss?", a: "Every stock change, price change and undo asks for a reason, and the owner sees it." },
+      { q: "What if the computer dies?", a: backupAnswer },
     ],
-    cta: { headline: "Bring one month of your books.", body: "I will enter a week of it in front of you and show the ledger balance. Then you decide." },
+    cta: {
+      headline: "See it on your own shop.",
+      body: "We come to you and show it working. Then you decide.",
+      label: "Talk to us on WhatsApp",
+      whatsapp: whatsappLink("Hello Asyyl, I want to see Asyyl Shop for my business."),
+    },
+  },
+
+  restaurant: {
+    id: "restaurant",
+    name: "Asyyl Restaurant",
+    status: "ready",
+    for: "Restaurants, canteens and fast food.",
+    hero: {
+      headline: "From the order to the kitchen to the bill.",
+      lead: "Orders, tables, kitchen and stock in one app. Fast at the counter. Clear in the kitchen.",
+    },
+    moments: [
+      {
+        title: "Take an order in seconds.",
+        body: "Dine-in, takeaway or delivery. Extras on every plate.",
+      },
+      {
+        title: "The kitchen sees every order.",
+        body: "Each order has its place on the kitchen board. A late order shows in red.",
+      },
+      {
+        title: "Every table knows its bill.",
+        body: "Dine-in pays after eating. One table can pay as separate bills.",
+      },
+      {
+        title: "Stock follows every plate.",
+        body: "Each sale takes its ingredients from stock. A cancelled order puts them back.",
+      },
+    ],
+    modules: [
+      { title: "Orders", items: ["Dine-in, takeaway, delivery", "Extras on every plate", "Cash, POS, transfer or split", "80 mm receipts"] },
+      { title: "Kitchen and tables", items: ["Kitchen board", "Tables and bills", "Turn pages on or off"] },
+      { title: "Stock and money", items: ["Recipes and stock", "Expenses", "Profit on food", "Profit after expenses"] },
+      { title: "Control", items: ["Staff PINs and roles", "Only chosen staff see profit", "Locks itself when left", "Daily backup to USB"] },
+    ],
+    sizeUnit: "per branch",
+    faq: [
+      { q: "Does it need internet?", a: "No. It works fully offline. When there is internet, it sends a copy to Asyyl Cloud by itself." },
+      { q: "We have no kitchen screen.", a: "Turn the kitchen board off. Orders are then done the moment they are paid." },
+      { q: "Can cashiers see our profit?", a: "No. Only the people you choose can see costs and profit." },
+      { q: "What if the computer dies?", a: backupAnswer },
+    ],
+    cta: {
+      headline: "See it in your own restaurant.",
+      body: "We come to you and show it working. Then you decide.",
+      label: "Talk to us on WhatsApp",
+      whatsapp: whatsappLink("Hello Asyyl, I want to see Asyyl Restaurant for my business."),
+    },
+  },
+
+  school: {
+    id: "school",
+    name: "Asyyl School",
+    status: "soon",
+    for: "Nursery, primary and secondary schools.",
+    hero: {
+      headline: "The whole school office. One app.",
+      lead: "Students, fees, results and report sheets. The new Asyyl School is being built on Asyyl Cloud.",
+    },
+    moments: [],
+    modules: [
+      { title: "Students", items: ["Students, parents and classes", "Sessions and terms", "Promotion to the next class"] },
+      { title: "Fees", items: ["Fees for each class", "Receipts", "Who has paid, who owes"] },
+      { title: "Results", items: ["Scores and grades", "Report sheets on A4"] },
+      { title: "Staff", items: ["Staff records", "Salaries"] },
+    ],
+    sizeUnit: "by number of students",
+    faq: [],
+    cta: {
+      headline: "Be the first to know.",
+      body: "Leave us a message. We will tell you when Asyyl School is ready.",
+      label: "Tell me when it is ready",
+      whatsapp: whatsappLink("Hello Asyyl, please tell me when Asyyl School is ready."),
+    },
   },
 };
+
+/** Products in the order the site shows them. */
+export const productList: Product[] = [products.energy, products.shop, products.restaurant, products.school];
