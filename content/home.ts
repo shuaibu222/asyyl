@@ -1,35 +1,43 @@
 // Home page copy, section by section, in render order.
-// One message: one cloud, a family of apps that never stop.
+// One message (decided 17 Dec 2026): software for businesses, ready-made or built for you.
 
 export const home = {
   hero: {
     eyebrow: "Asyyl Technologies",
-    headline: "One cloud. A family of apps that never stop.",
-    lead: "Works offline on your computer. Safe in Asyyl Cloud.",
-    secondary: { label: "How it works", href: "/cloud/" },
+    headline: "Software for businesses. Ready-made, or built for you.",
+    lead: "Apps for filling stations, shops, restaurants and schools. Or an online system made for your company.",
   },
+  doors: [
+    {
+      title: "Ready-made apps",
+      note: "Work without internet",
+      body: "Installed on your Windows computer by our team.",
+      label: "See the apps",
+      href: "#apps",
+    },
+    {
+      title: "Custom systems",
+      note: "Online, built for your company",
+      body: "Built on your own server. You get the code.",
+      label: "How it works",
+      href: "/custom/",
+    },
+  ],
   family: {
+    id: "apps",
     eyebrow: "The apps",
     headline: "Made for the place you run.",
   },
-  cloud: {
-    eyebrow: "Asyyl Cloud",
-    headline: "Offline. Synced. Backed up.",
-    items: [
-      { title: "Offline", body: "Your work never waits for the internet." },
-      { title: "Synced", body: "A copy goes to Asyyl Cloud when the internet comes." },
-      { title: "Backed up", body: "Twice: in Asyyl Cloud and on your USB drive." },
-    ],
-    link: { label: "How Asyyl Cloud works", href: "/cloud/" },
-  },
-  getting: {
-    eyebrow: "How you get it",
-    headline: "We bring it to you.",
+  work: {
+    eyebrow: "How we work",
+    headline: "We come to you.",
     steps: [
-      { title: "We install it", body: "At your place, on your computer." },
-      { title: "We train your staff", body: "Until they use it with confidence." },
-      { title: "It keeps itself updated", body: "New versions arrive by themselves." },
+      { title: "We visit", body: "We see how your business runs before we set anything up." },
+      { title: "We install", body: "At your place, on your computer, with your first data." },
+      { title: "We train", body: "Your staff, until they use it with confidence." },
+      { title: "We support", body: "One WhatsApp message away. Updates come from Microsoft Store." },
     ],
+    backup: "Your daily backup goes on your USB drive. Keeping it safe is your job.",
   },
   closing: {
     headline: "Let us see your business.",

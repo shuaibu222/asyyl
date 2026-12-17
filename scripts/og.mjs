@@ -6,9 +6,11 @@ const homeSource = await readFile(new URL("../content/home.ts", import.meta.url)
 const headlineMatch = homeSource.match(/hero:\s*\{[\s\S]*?headline:\s*"([^"]+)"/);
 if (!headlineMatch) throw new Error("Could not read the home hero headline");
 
+// One line per sentence. A headline with one sentence is split into three equal word groups.
+const sentences = headlineMatch[1].split(/(?<=\.)\s+/);
 const words = headlineMatch[1].split(" ");
 const groupSize = Math.ceil(words.length / 3);
-const lines = [
+const lines = sentences.length > 1 ? sentences : [
   words.slice(0, groupSize).join(" "),
   words.slice(groupSize, groupSize * 2).join(" "),
   words.slice(groupSize * 2).join(" "),
@@ -28,10 +30,9 @@ const mark = await sharp(await readFile(new URL("../public/brand/asyyl-mark-whit
 const headline = await sharp({
   text: {
     text: `<span foreground="#ffffff">${lines.map(escapeMarkup).join("\n")}</span>`,
-    font: "Asyyl Sans Display 86",
+    font: "Asyyl Sans Display 76",
     fontfile: fontPath,
     width: 1056,
-    height: 360,
     align: "left",
     rgba: true,
     spacing: 6,

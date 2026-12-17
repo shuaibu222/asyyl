@@ -25,10 +25,21 @@ export default function HomePage() {
             <Eyebrow>{home.hero.eyebrow}</Eyebrow>
             <Headline level={1}>{home.hero.headline}</Headline>
             <Lead className="mx-auto">{home.hero.lead}</Lead>
-            <div className="flex flex-wrap justify-center gap-3">
-              <Button variant="primary" href={site.cta.primary.href}>{site.cta.primary.label}</Button>
-              <Button variant="secondary" href={home.hero.secondary.href}>{home.hero.secondary.label}</Button>
-            </div>
+            <Button variant="primary" href={site.cta.primary.href}>{site.cta.primary.label}</Button>
+          </Reveal>
+          <Reveal delay={0.1} immediate className="mx-auto grid w-full max-w-4xl gap-4 md:grid-cols-2">
+            {home.doors.map((door) => (
+              <a
+                key={door.title}
+                href={door.href}
+                className="grid content-start gap-2 rounded-[var(--radius-shot)] border border-[var(--line)] bg-[var(--bg-2)] p-8 transition-colors hover:border-[var(--ink)]"
+              >
+                <Headline level={3}>{door.title}</Headline>
+                <span className="font-semibold">{door.note}</span>
+                <span className="text-[var(--ink-2)]">{door.body}</span>
+                <span className="mt-4 font-semibold underline">{door.label}</span>
+              </a>
+            ))}
           </Reveal>
           <Reveal delay={0.2} immediate className="grid items-center md:grid-cols-[1fr_1.3fr_1fr]">
             {heroProducts.map((product, index) => (
@@ -48,7 +59,7 @@ export default function HomePage() {
         </Container>
       </Slide>
 
-      <Slide tone="grey">
+      <Slide tone="grey" id={home.family.id}>
         <Container className="grid gap-14">
           <Reveal><SectionHead eyebrow={home.family.eyebrow} headline={home.family.headline} /></Reveal>
           <ProductTiles />
@@ -57,26 +68,9 @@ export default function HomePage() {
 
       <Slide tone="dark">
         <Container className="grid gap-14">
-          <Reveal><SectionHead eyebrow={home.cloud.eyebrow} headline={home.cloud.headline} /></Reveal>
-          <Reveal stagger={0.06} className="grid gap-10 md:grid-cols-3">
-            {home.cloud.items.map((item) => (
-              <div key={item.title} className="grid content-start gap-3 border-t border-[var(--line)] pt-6">
-                <Headline level={3}>{item.title}</Headline>
-                <p className="text-[var(--ink-2)]">{item.body}</p>
-              </div>
-            ))}
-          </Reveal>
-          <a href={home.cloud.link.href} className="flex min-h-11 w-fit items-center font-semibold underline">
-            {home.cloud.link.label}
-          </a>
-        </Container>
-      </Slide>
-
-      <Slide tone="light">
-        <Container className="grid gap-14">
-          <Reveal><SectionHead eyebrow={home.getting.eyebrow} headline={home.getting.headline} /></Reveal>
-          <Reveal stagger={0.06} className="grid gap-10 md:grid-cols-3">
-            {home.getting.steps.map((step, index) => (
+          <Reveal><SectionHead eyebrow={home.work.eyebrow} headline={home.work.headline} /></Reveal>
+          <Reveal stagger={0.06} className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+            {home.work.steps.map((step, index) => (
               <div key={step.title} className="grid content-start gap-3 border-t border-[var(--line)] pt-6">
                 <span className="font-display text-h3 font-semibold text-[var(--ink-2)]">{index + 1}</span>
                 <Headline level={3}>{step.title}</Headline>
@@ -84,6 +78,7 @@ export default function HomePage() {
               </div>
             ))}
           </Reveal>
+          <Reveal><p className="font-semibold">{home.work.backup}</p></Reveal>
         </Container>
       </Slide>
 
