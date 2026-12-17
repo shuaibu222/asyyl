@@ -7,13 +7,13 @@ export const privacy = {
     description: "How Asyyl Technologies keeps your data: what we keep, where, who can see it, and your rights.",
   },
   headline: "Privacy",
-  updated: "Last updated 16 December 2026",
+  updated: "Last updated 17 December 2026",
   lead: "Your data belongs to you. This page says what we keep, where we keep it and who can see it.",
   sections: [
     {
       title: "Who we are",
       body: [
-        "Asyyl Technologies, Kano, Nigeria. We make the Asyyl apps and run Asyyl Cloud.",
+        "Asyyl Technologies, Kano, Nigeria. We make the Asyyl apps and build online systems for other companies.",
         "Questions about your data: use the contact details at the end of this page.",
       ],
     },
@@ -35,23 +35,30 @@ export const privacy = {
     {
       title: "Where it is kept",
       body: [
-        "First, on your own computer. That is the real record.",
-        "When there is internet, a copy goes to Asyyl Cloud: our servers in the United Kingdom or France. The disks are encrypted and the copy is backed up every day to a second place.",
-        "Each business has its own separate database. One business can never see another.",
+        "Only on your own computer. The apps do not send your records to us or to anyone else.",
+        "The app makes a backup file every day and copies it to your USB drive. Keeping that USB drive safe is your job.",
+        "The apps go online only to get updates from Microsoft Store.",
       ],
     },
     {
       title: "Who can see it",
       body: [
         "You and the people you give access to.",
-        "Our support team can read your cloud copy only to help you. They cannot change it. Every visit is logged and shown to you.",
+        "Our team sees your records only when you ask us for help, at your place or on your computer, and only with your permission.",
         "We do not sell your data and we do not share it, unless the law requires it.",
       ],
     },
     {
       title: "How long we keep it",
       body: [
-        "For as long as you use Asyyl. When you stop, you can ask us to send you a copy and to delete ours.",
+        "Your records stay on your computer for as long as you keep them. We do not hold a copy.",
+        "If you send us your name and phone number, we keep them for as long as we work together.",
+      ],
+    },
+    {
+      title: "Custom systems",
+      body: [
+        "When we build an online system for a company, it runs on that company's own server. The company decides what it keeps and who can see it.",
       ],
     },
     {

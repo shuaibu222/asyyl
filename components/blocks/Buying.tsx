@@ -6,13 +6,11 @@ import { SectionHead } from "@/components/ui/SectionHead";
 import { Slide } from "@/components/ui/Slide";
 
 type BuyingProps = {
-  /** How this product's yearly licence is sized, e.g. "per branch". Leave out on non-product pages. */
-  sizeUnit?: string;
   tone?: "light" | "grey";
 };
 
-/** "How buying works": setup once, then a yearly licence. Same on every page that shows it. */
-export function Buying({ sizeUnit, tone = "light" }: BuyingProps) {
+/** "How buying works": we install and train, then one licence, yearly or lifetime. Same on every page that shows it. */
+export function Buying({ tone = "light" }: BuyingProps) {
   return (
     <Slide tone={tone}>
       <Container className="grid gap-14">
@@ -28,8 +26,7 @@ export function Buying({ sizeUnit, tone = "light" }: BuyingProps) {
             </div>
           ))}
         </Reveal>
-        <Reveal className="grid gap-1">
-          {sizeUnit ? <p className="font-semibold">{buying.sizeLine(sizeUnit)}</p> : null}
+        <Reveal>
           <p className="text-[var(--ink-2)]">{buying.note}</p>
         </Reveal>
       </Container>

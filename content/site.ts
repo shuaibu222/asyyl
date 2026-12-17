@@ -11,9 +11,9 @@ export function whatsappLink(message: string) {
 export const site = {
   name: "Asyyl",
   legalName: "Asyyl Technologies",
-  tagline: "Software that keeps working, even when the internet does not.",
+  tagline: "Software for businesses. Ready-made, or built for you.",
   description:
-    "Asyyl Technologies builds Windows apps for filling stations, shops, restaurants and schools. They work fully offline and keep a safe copy in Asyyl Cloud.",
+    "Asyyl Technologies builds Windows apps for filling stations, shops, restaurants and schools that work without internet, and online systems built for one company.",
   url: "https://asyyl.com",
   locale: "en-NG",
   city: "Kano",
@@ -29,15 +29,15 @@ export const site = {
     whatsappUrl: whatsappLink("Hello Asyyl, I saw asyyl.com and I want to talk about "),
     phone: "+2348144045309",
     phoneDisplay: "0814 404 5309",
-    email: "asyylsms@gmail.com",
+    email: "hello@asyyl.com",
   },
   navMenu: { open: "Open menu", close: "Close menu", label: "Main" },
   nav: [
-    { label: "Cloud", href: "/cloud/" },
     { label: "Energy", href: "/energy/" },
     { label: "Shop", href: "/shop/" },
     { label: "Restaurant", href: "/restaurant/" },
     { label: "School", href: "/school/" },
+    { label: "Custom", href: "/custom/" },
     { label: "About", href: "/about/" },
   ],
   cta: {
@@ -53,11 +53,11 @@ export const site = {
       {
         title: "Products",
         links: [
-          { label: "Asyyl Cloud", href: "/cloud/" },
           { label: "Asyyl Energy", href: "/energy/" },
           { label: "Asyyl Shop", href: "/shop/" },
           { label: "Asyyl Restaurant", href: "/restaurant/" },
           { label: "Asyyl School", href: "/school/" },
+          { label: "Custom systems", href: "/custom/" },
         ],
       },
       {
@@ -69,7 +69,7 @@ export const site = {
         ],
       },
     ],
-    line: "Windows apps that work offline. Kept safe in Asyyl Cloud.",
+    line: "Windows apps that work without internet. Online systems built for you.",
     copyright: `© ${new Date().getFullYear()} Asyyl Technologies. Kano, Nigeria.`,
   },
 } as const;

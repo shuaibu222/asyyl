@@ -1,6 +1,6 @@
 import { productPage, type Product } from "@/content/products";
 import { Buying } from "@/components/blocks/Buying";
-import { CloudStrip } from "@/components/blocks/CloudStrip";
+import { BackupStrip } from "@/components/blocks/BackupStrip";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { Frame } from "@/components/ui/Frame";
@@ -16,7 +16,7 @@ type ProductPageProps = {
 };
 
 /**
- * One template for every product. Order: hero, moments, what is inside, Asyyl Cloud (the one
+ * One template for every product. Order: hero, moments, what is inside, backup (the one
  * dark band), how buying works, questions, closing. A "soon" product skips moments and questions.
  */
 export function ProductPage({ product }: ProductPageProps) {
@@ -101,9 +101,9 @@ export function ProductPage({ product }: ProductPageProps) {
           </Container>
         </Slide>
 
-        <CloudStrip />
+        <BackupStrip />
 
-        <Buying sizeUnit={product.sizeUnit} />
+        <Buying />
 
         {faq.length > 0 ? (
           <Slide tone="grey">

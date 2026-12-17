@@ -5,7 +5,7 @@ import { products, productList, type ProductId } from "@/content/products";
 import { site } from "@/content/site";
 
 // One route builds every product page (/energy, /shop, ...) from content/products.ts.
-// Fixed pages like /cloud or /about win over this route.
+// Fixed pages like /custom or /about win over this route.
 export const dynamicParams = false;
 
 export function generateStaticParams() {

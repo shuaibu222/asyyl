@@ -3,7 +3,7 @@
 export const about = {
   meta: {
     title: "About",
-    description: "Asyyl Technologies is a software company in Kano, Nigeria. We build Windows apps that work offline and keep a safe copy in Asyyl Cloud.",
+    description: "Asyyl Technologies is a software company in Kano, Nigeria. We build Windows apps that work offline, and online systems made for one company.",
   },
   hero: {
     eyebrow: "About Asyyl",
@@ -15,7 +15,7 @@ export const about = {
     headline: "Three rules behind every app.",
     items: [
       { title: "The internet is not always there.", body: "So our apps never wait for it." },
-      { title: "Your data is yours.", body: "It lives on your computer. The cloud only keeps a copy." },
+      { title: "Your data is yours.", body: "It lives on your computer, not on our servers." },
       { title: "Simple beats clever.", body: "Plain words, one look, nothing extra." },
     ],
   },

@@ -1,13 +1,13 @@
-import { cloud } from "@/content/cloud";
+import { productPage } from "@/content/products";
 import { Container } from "@/components/ui/Container";
 import { Headline } from "@/components/ui/Heading";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHead } from "@/components/ui/SectionHead";
 import { Slide } from "@/components/ui/Slide";
 
-/** The one dark band on a product page: what Asyyl Cloud gives every app. */
-export function CloudStrip() {
-  const strip = cloud.strip;
+/** The one dark band on a product page: offline, and how the backup works. */
+export function BackupStrip() {
+  const strip = productPage.backup;
   return (
     <Slide tone="dark">
       <Container className="grid gap-14">
@@ -22,9 +22,6 @@ export function CloudStrip() {
             </div>
           ))}
         </Reveal>
-        <a href={strip.link.href} className="flex min-h-11 w-fit items-center text-body font-semibold underline">
-          {strip.link.label}
-        </a>
       </Container>
     </Slide>
   );

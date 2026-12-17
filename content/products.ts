@@ -21,8 +21,6 @@ export type Product = {
   hero: { headline: string; lead: string; shot?: Shot };
   moments: { title: string; body: string; shot?: Shot }[];
   modules: { title: string; items: string[] }[];
-  /** How the yearly licence is sized for this product. */
-  sizeUnit: string;
   faq: { q: string; a: string }[];
   cta: { headline: string; body: string; label: string; whatsapp: string };
 };
@@ -33,17 +31,27 @@ export const productPage = {
   modules: { ready: "What is inside", soon: "What it will do" },
   faq: "Questions",
   screenComing: "Screenshot coming",
+  backup: {
+    eyebrow: "Your data",
+    headline: "On your computer. Copied to your USB.",
+    items: [
+      { title: "No internet needed", body: "Everything runs on one Windows computer at your place." },
+      { title: "A backup every day", body: "The app makes a backup file on the computer every day." },
+      { title: "Copied to your USB", body: "When you shut down, the backup is copied to your USB drive." },
+      { title: "The USB is your job", body: "Keep it safe and away from the computer. If it is lost, we cannot bring it back." },
+    ],
+  },
 } as const;
 
 const backupAnswer =
-  "Every day it makes a backup on the computer, and copies it to your USB drive when you shut down. When there is internet, a copy also goes to Asyyl Cloud.";
+  "Every day it makes a backup on the computer, and copies it to your USB drive when you shut down. Keep the USB drive safe. If it is lost, we cannot bring the backup back.";
 
 export const products: Record<ProductId, Product> = {
   energy: {
     id: "energy",
     name: "Asyyl Energy",
     status: "ready",
-    for: "Depots, filling stations and CNG.",
+    for: "Depots and filling stations. CNG and LPG are being added.",
     hero: {
       headline: "Every litre. Every naira. Every shift.",
       lead: "Tanks, pumps, trips and money for depots and filling stations. On your own computer, with or without internet.",
@@ -76,11 +84,10 @@ export const products: Record<ProductId, Product> = {
       { title: "Depot", items: ["Suppliers and tanks", "Trips and transport", "Sales and diesel", "Advances"] },
       { title: "Owner", items: ["All your sites in one place", "Staff and PINs for every site", "Setup for each site", "Daily backup to USB"] },
     ],
-    sizeUnit: "per station or depot",
     faq: [
-      { q: "Does it need internet?", a: "No. It works fully offline. When there is internet, it sends a copy to Asyyl Cloud by itself." },
+      { q: "Does it need internet?", a: "No. It works fully offline on one Windows computer. It goes online only to get updates from Microsoft Store." },
       { q: "I have a depot and stations. One app?", a: "Yes. Each place is a site in the same app, and the owner sees all of them." },
-      { q: "Does it work for CNG?", a: "CNG stations are being added now. Talk to us and we will tell you when it is ready for your place." },
+      { q: "Does it work for CNG or LPG?", a: "CNG and LPG are being added now. Talk to us and we will tell you when it is ready for your place." },
       { q: "What if the computer dies?", a: backupAnswer },
     ],
     cta: {
@@ -129,9 +136,8 @@ export const products: Record<ProductId, Product> = {
       { title: "Money", items: ["Customer debts", "Debts to suppliers", "Expenses", "A daily check"] },
       { title: "Owner", items: ["This week against last week", "The business since day one", "Months that lock by themselves", "Alerts for what needs you"] },
     ],
-    sizeUnit: "per branch",
     faq: [
-      { q: "Does it need internet?", a: "No. It works fully offline. When there is internet, it sends a copy to Asyyl Cloud by itself." },
+      { q: "Does it need internet?", a: "No. It works fully offline on one Windows computer. It goes online only to get updates from Microsoft Store." },
       { q: "We sell in cartons and in pieces.", a: "Each product can have a small unit and a big unit, with its own price." },
       { q: "Can my staff hide a loss?", a: "Every stock change, price change and undo asks for a reason, and the owner sees it." },
       { q: "What if the computer dies?", a: backupAnswer },
@@ -182,9 +188,8 @@ export const products: Record<ProductId, Product> = {
       { title: "Stock and money", items: ["Recipes and stock", "Expenses", "Profit on food", "Profit after expenses"] },
       { title: "Control", items: ["Staff PINs and roles", "Only chosen staff see profit", "Locks itself when left", "Daily backup to USB"] },
     ],
-    sizeUnit: "per branch",
     faq: [
-      { q: "Does it need internet?", a: "No. It works fully offline. When there is internet, it sends a copy to Asyyl Cloud by itself." },
+      { q: "Does it need internet?", a: "No. It works fully offline on one Windows computer. It goes online only to get updates from Microsoft Store." },
       { q: "We have no kitchen screen.", a: "Turn the kitchen board off. Orders are then done the moment they are paid." },
       { q: "Can cashiers see our profit?", a: "No. Only the people you choose can see costs and profit." },
       { q: "What if the computer dies?", a: backupAnswer },
@@ -204,7 +209,7 @@ export const products: Record<ProductId, Product> = {
     for: "Nursery, primary and secondary schools.",
     hero: {
       headline: "The whole school office. One app.",
-      lead: "Students, fees, results and report sheets. The new Asyyl School is being built on Asyyl Cloud.",
+      lead: "Students, fees, results and report sheets. The new Asyyl School is being built now. Like every Asyyl app, it works without internet.",
     },
     moments: [],
     modules: [
@@ -213,7 +218,6 @@ export const products: Record<ProductId, Product> = {
       { title: "Results", items: ["Scores and grades", "Report sheets on A4"] },
       { title: "Staff", items: ["Staff records", "Salaries"] },
     ],
-    sizeUnit: "by number of students",
     faq: [],
     cta: {
       headline: "Be the first to know.",

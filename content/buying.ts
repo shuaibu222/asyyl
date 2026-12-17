@@ -1,15 +1,14 @@
-// "How buying works": the same block on every product page and on the Asyyl Cloud page.
+// "How buying works": the same block on every product page.
 // No prices on the site (decided 16 Dec 2026): we price after we see the place.
+// No setup fee and no cloud (decided 17 Dec 2026): one licence, yearly or lifetime, priced by features.
 
 export const buying = {
   eyebrow: "How buying works",
-  headline: "Once to start. Then once a year.",
+  headline: "One licence. Yearly or lifetime.",
   steps: [
-    { title: "We install it", body: "Our team sets it up at your place, enters your first data and trains your staff." },
-    { title: "Setup fee, once", body: "Paid one time, for the visit, the setup and the training." },
-    { title: "Yearly licence", body: "Priced by your size. It includes Asyyl Cloud backup, updates and support." },
+    { title: "We install it", body: "Our team comes to your place, sets up the app on your computer and enters your first data." },
+    { title: "We train your staff", body: "Until they use it with confidence. After that, we are one WhatsApp message away." },
+    { title: "Yearly or lifetime", body: "You choose. The price depends on the features you need. Updates come from Microsoft Store when you are online." },
   ],
-  /** Shown on a product page, after the steps: how that product is sized. */
-  sizeLine: (unit: string) => `The yearly licence is priced ${unit}.`,
   note: "Every business is different, so we price after we see yours.",
 } as const;
