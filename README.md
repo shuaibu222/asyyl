@@ -2,7 +2,7 @@
 
 The source of [asyyl.com](https://asyyl.com), the public website of Asyyl.
 
-Asyyl builds offline school and business software for Nigeria.
+Asyyl builds business software for Nigeria: Asyyl Energy (online), Windows apps for shops and restaurants that work without internet, and systems built for one company.
 This site presents the two products in production, Asyyl SMS and Asyyl BMS, and the services offered.
 It is a static site. It is exported to plain HTML and deployed on Cloudflare Pages.
 

@@ -1,45 +1,5 @@
 [
   {
-    "src": "public/screens/energy/dashboard.png",
-    "out": "public/screens/energy/dashboard",
-    "widths": [
-      1440,
-      800
-    ]
-  },
-  {
-    "src": "public/screens/energy/deliveries.png",
-    "out": "public/screens/energy/deliveries",
-    "widths": [
-      1440,
-      800
-    ]
-  },
-  {
-    "src": "public/screens/energy/depot.png",
-    "out": "public/screens/energy/depot",
-    "widths": [
-      1440,
-      800
-    ]
-  },
-  {
-    "src": "public/screens/energy/reports.png",
-    "out": "public/screens/energy/reports",
-    "widths": [
-      1440,
-      800
-    ]
-  },
-  {
-    "src": "public/screens/energy/shift-close.png",
-    "out": "public/screens/energy/shift-close",
-    "widths": [
-      1440,
-      800
-    ]
-  },
-  {
     "src": "public/screens/shop/customer-debt.png",
     "out": "public/screens/shop/customer-debt",
     "widths": [

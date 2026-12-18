@@ -7,7 +7,7 @@ export const privacy = {
     description: "How Asyyl Technologies keeps your data: what we keep, where, who can see it, and your rights.",
   },
   headline: "Privacy",
-  updated: "Last updated 17 December 2026",
+  updated: "Last updated 18 December 2026",
   lead: "Your data belongs to you. This page says what we keep, where we keep it and who can see it.",
   sections: [
     {
@@ -35,9 +35,11 @@ export const privacy = {
     {
       title: "Where it is kept",
       body: [
-        "Only on your own computer. The apps do not send your records to us or to anyone else.",
-        "The app makes a backup file every day and copies it to your USB drive. Keeping that USB drive safe is your job.",
-        "The apps go online only to get updates from Microsoft Store.",
+        "Asyyl Shop and Asyyl Restaurant: only on your own computer. These apps do not send your records to us or to anyone else.",
+        "They make a backup file every day and copy it to your USB drive. Keeping that USB drive safe is your job.",
+        "They go online only to get updates from Microsoft Store.",
+        "Asyyl Energy: online, on our server. Each company has its own database. Nothing is kept on the computer.",
+        "A backup of Asyyl Energy is kept in a second place, every day.",
       ],
     },
     {
@@ -45,13 +47,15 @@ export const privacy = {
       body: [
         "You and the people you give access to.",
         "Our team sees your records only when you ask us for help, at your place or on your computer, and only with your permission.",
+        "In Asyyl Energy, you open the door to us for a set time, and you see everything we did.",
         "We do not sell your data and we do not share it, unless the law requires it.",
       ],
     },
     {
       title: "How long we keep it",
       body: [
-        "Your records stay on your computer for as long as you keep them. We do not hold a copy.",
+        "Asyyl Shop and Asyyl Restaurant records stay on your computer for as long as you keep them. We do not hold a copy.",
+        "Asyyl Energy records stay on our server while you use it. You can take all your data out at any time.",
         "If you send us your name and phone number, we keep them for as long as we work together.",
       ],
     },

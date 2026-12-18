@@ -5,13 +5,13 @@ export const home = {
   hero: {
     eyebrow: "Asyyl Technologies",
     headline: "Software for businesses. Ready-made, or built for you.",
-    lead: "Apps for filling stations, shops, restaurants and schools. Or an online system made for your company.",
+    lead: "Apps for depots, filling stations, shops, restaurants and schools. Or a system made for your company.",
   },
   doors: [
     {
       title: "Ready-made apps",
-      note: "Work without internet",
-      body: "Installed on your Windows computer by our team.",
+      note: "Set up by our team",
+      body: "Energy runs online. Shop and Restaurant work without internet, on your Windows computer.",
       label: "See the apps",
       href: "#apps",
     },
@@ -33,11 +33,11 @@ export const home = {
     headline: "We come to you.",
     steps: [
       { title: "We visit", body: "We see how your business runs before we set anything up." },
-      { title: "We install", body: "At your place, on your computer, with your first data." },
+      { title: "We set up", body: "At your place, with your first data." },
       { title: "We train", body: "Your staff, until they use it with confidence." },
-      { title: "We support", body: "One WhatsApp message away. Updates come from Microsoft Store." },
+      { title: "We support", body: "One WhatsApp message away." },
     ],
-    backup: "Your daily backup goes on your USB drive. Keeping it safe is your job.",
+    backup: "Shop and Restaurant copy a backup to your USB drive every day. Keeping it safe is your job.",
   },
   closing: {
     headline: "Let us see your business.",

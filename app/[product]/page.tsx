@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { LinkedProductPage } from "@/components/product/LinkedProductPage";
 import { ProductPage } from "@/components/product/ProductPage";
 import { products, productList, type ProductId } from "@/content/products";
 import { site } from "@/content/site";
@@ -21,9 +22,10 @@ function find(id: string) {
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const product = find((await params).product);
   if (!product) return {};
+  const lead = product.kind === "linked" ? product.website.lead : product.hero.lead;
   return {
     title: product.name,
-    description: `${product.for} ${product.hero.lead}`,
+    description: `${product.for} ${lead}`,
     alternates: { canonical: `/${product.id}/` },
   };
 }
@@ -32,20 +34,21 @@ export default async function Page({ params }: Params) {
   const product = find((await params).product);
   if (!product) notFound();
 
+  const linked = product.kind === "linked";
   const structuredData = {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
     name: product.name,
-    description: product.hero.lead,
-    url: `${site.url}/${product.id}/`,
-    operatingSystem: "Windows",
+    description: linked ? product.website.lead : product.hero.lead,
+    url: linked ? product.website.url : `${site.url}/${product.id}/`,
+    ...(linked ? {} : { operatingSystem: "Windows" }),
     applicationCategory: "BusinessApplication",
     publisher: { "@type": "Organization", name: site.legalName, url: site.url },
   };
 
   return (
     <>
-      <ProductPage product={product} />
+      {linked ? <LinkedProductPage product={product} /> : <ProductPage product={product} />}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
     </>
   );

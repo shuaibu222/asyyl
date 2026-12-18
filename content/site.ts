@@ -13,7 +13,7 @@ export const site = {
   legalName: "Asyyl Technologies",
   tagline: "Software for businesses. Ready-made, or built for you.",
   description:
-    "Asyyl Technologies builds Windows apps for filling stations, shops, restaurants and schools that work without internet, and online systems built for one company.",
+    "Asyyl Technologies makes Asyyl Energy, an online system for depots, filling stations, CNG and LPG. Also Windows apps for shops and restaurants that work without internet, and systems built for one company.",
   url: "https://asyyl.com",
   locale: "en-NG",
   city: "Kano",
@@ -69,7 +69,7 @@ export const site = {
         ],
       },
     ],
-    line: "Windows apps that work without internet. Online systems built for you.",
+    line: "Ready-made apps for your business. Systems built for you.",
     copyright: `© ${new Date().getFullYear()} Asyyl Technologies. Kano, Nigeria.`,
   },
 } as const;

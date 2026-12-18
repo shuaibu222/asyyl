@@ -10,11 +10,11 @@ import { Reveal } from "@/components/ui/Reveal";
 import { SectionHead } from "@/components/ui/SectionHead";
 import { Slide } from "@/components/ui/Slide";
 import { home } from "@/content/home";
-import { productList } from "@/content/products";
+import { productList, type FullProduct } from "@/content/products";
 import { site } from "@/content/site";
 
 // The hero shows the ready apps side by side, the middle one in front.
-const heroProducts = productList.filter((product) => product.status === "ready").slice(0, 3);
+const heroProducts = productList.filter((product): product is FullProduct => product.kind === "full" && product.status === "ready").slice(0, 3);
 
 export default function HomePage() {
   return (

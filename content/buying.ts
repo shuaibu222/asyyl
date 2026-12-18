@@ -1,4 +1,4 @@
-// "How buying works": the same block on every product page.
+// "How buying works": the same block on every full product page (Shop, Restaurant, School). Energy sells on energy.asyyl.com.
 // No prices on the site (decided 16 Dec 2026): we price after we see the place.
 // No setup fee and no cloud (decided 17 Dec 2026): one licence, yearly or lifetime, priced by features.
 

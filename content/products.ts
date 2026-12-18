@@ -1,5 +1,8 @@
-// Product pages. One template (components/product/ProductPage) renders every product from this data.
-// A new product = one new entry here + its accent in app/globals.css. No new page file.
+// Product pages, rendered from this data. No new page file for a new product.
+// A product with its own website (kind "linked") gets the short page (components/product/LinkedProductPage):
+// name, one sentence, a few rows and a big button to its website. Energy has one today.
+// Shop, Restaurant and School keep the full page (components/product/ProductPage) until their websites exist.
+// A new product = one new entry here + its accent in app/globals.css.
 // Facts come from each app's own PROGRESS.md. Do not invent numbers or features.
 
 import { whatsappLink } from "@/content/site";
@@ -11,19 +14,39 @@ const screen = (path: string, alt: string): Shot => ({ base: `/screens/${path}`,
 
 export type ProductId = "energy" | "shop" | "restaurant" | "school";
 
-export type Product = {
+type ProductBase = {
   id: ProductId;
   name: string;
   /** ready = on sale. soon = shown, not yet on sale (no screenshots, no questions). */
   status: "ready" | "soon";
   /** One line for tiles and the page eyebrow: who it is for. */
   for: string;
+};
+
+/** A product with its own website. Its page here is short and sends people there. */
+export type LinkedProduct = ProductBase & {
+  kind: "linked";
+  website: {
+    url: string;
+    /** The button. */
+    label: string;
+    /** One sentence under the name. */
+    lead: string;
+    rows: { title: string; body: string }[];
+  };
+};
+
+/** A product with no website yet. Its full page lives here. */
+export type FullProduct = ProductBase & {
+  kind: "full";
   hero: { headline: string; lead: string; shot?: Shot };
   moments: { title: string; body: string; shot?: Shot }[];
   modules: { title: string; items: string[] }[];
   faq: { q: string; a: string }[];
   cta: { headline: string; body: string; label: string; whatsapp: string };
 };
+
+export type Product = LinkedProduct | FullProduct;
 
 /** Words the product template needs that are the same for every product. */
 export const productPage = {
@@ -49,57 +72,26 @@ const backupAnswer =
 export const products: Record<ProductId, Product> = {
   energy: {
     id: "energy",
+    kind: "linked",
     name: "Asyyl Energy",
     status: "ready",
-    for: "Depots and filling stations. CNG and LPG are being added.",
-    hero: {
-      headline: "Every litre. Every naira. Every shift.",
-      lead: "Tanks, pumps, trips and money for depots and filling stations. On your own computer, with or without internet.",
-      shot: screen("energy/dashboard", "Station dashboard: sales today, profit, cash short and tank levels"),
-    },
-    moments: [
-      {
-        title: "Close every shift with the right numbers.",
-        body: "Pump readings, attendants and cash, shift by shift. A shortage shows at once.",
-        shot: screen("energy/shift-close", "Closing a shift: pump meters, litres sold and money handed in per attendant"),
-      },
-      {
-        title: "Know what is in every tank.",
-        body: "Deliveries, sales and losses in litres, tank by tank.",
-        shot: screen("energy/deliveries", "Fuel deliveries: waybill litres against what the tank received, and litres lost"),
-      },
-      {
-        title: "Every trip, from depot to station.",
-        body: "Plan the trip, load, deliver. A trip is cancelled or corrected only with a reason.",
-        shot: screen("energy/depot", "Depot dashboard: trucks on the road, tank stock and 30-day profit"),
-      },
-      {
-        title: "A record nobody can quietly change.",
-        body: "Every action is saved as a line that cannot be edited. A fix is a new line: who, when and why.",
-        shot: screen("energy/reports", "Station report: net profit, profit on fuel and cash short by day"),
-      },
-    ],
-    modules: [
-      { title: "Filling station", items: ["Tanks and pumps", "Shifts and attendants", "Meter readings", "Shortages and losses"] },
-      { title: "Depot", items: ["Suppliers and tanks", "Trips and transport", "Sales and diesel", "Advances"] },
-      { title: "Owner", items: ["All your sites in one place", "Staff and PINs for every site", "Setup for each site", "Daily backup to USB"] },
-    ],
-    faq: [
-      { q: "Does it need internet?", a: "No. It works fully offline on one Windows computer. It goes online only to get updates from Microsoft Store." },
-      { q: "I have a depot and stations. One app?", a: "Yes. Each place is a site in the same app, and the owner sees all of them." },
-      { q: "Does it work for CNG or LPG?", a: "CNG and LPG are being added now. Talk to us and we will tell you when it is ready for your place." },
-      { q: "What if the computer dies?", a: backupAnswer },
-    ],
-    cta: {
-      headline: "See it on your own station.",
-      body: "We come to you and show it working. Then you decide.",
-      label: "Talk to us on WhatsApp",
-      whatsapp: whatsappLink("Hello Asyyl, I want to see Asyyl Energy for my business."),
+    for: "Depots, filling stations, CNG and LPG.",
+    website: {
+      url: "https://energy.asyyl.com",
+      label: "Go to energy.asyyl.com",
+      lead: "One online system for your depot, filling stations, CNG and LPG.",
+      rows: [
+        { title: "Depot", body: "Tanks, loading, trucks and every trip." },
+        { title: "Filling station", body: "Petrol (PMS) and diesel (AGO): pumps, shifts and cash." },
+        { title: "CNG", body: "Dispensers, trailers, sales by SCM and car conversions." },
+        { title: "LPG", body: "Cooking gas by the kilo: tanks, deliveries and cash." },
+      ],
     },
   },
 
   shop: {
     id: "shop",
+    kind: "full",
     name: "Asyyl Shop",
     status: "ready",
     for: "Shops, supermarkets and wholesalers.",
@@ -152,6 +144,7 @@ export const products: Record<ProductId, Product> = {
 
   restaurant: {
     id: "restaurant",
+    kind: "full",
     name: "Asyyl Restaurant",
     status: "ready",
     for: "Restaurants, canteens and fast food.",
@@ -204,12 +197,13 @@ export const products: Record<ProductId, Product> = {
 
   school: {
     id: "school",
+    kind: "full",
     name: "Asyyl School",
     status: "soon",
     for: "Nursery, primary and secondary schools.",
     hero: {
       headline: "The whole school office. One app.",
-      lead: "Students, fees, results and report sheets. The new Asyyl School is being built now. Like every Asyyl app, it works without internet.",
+      lead: "Students, fees, results and report sheets. The new Asyyl School is being built now. It will work without internet.",
     },
     moments: [],
     modules: [

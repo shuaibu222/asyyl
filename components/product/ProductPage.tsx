@@ -1,4 +1,4 @@
-import { productPage, type Product } from "@/content/products";
+import { productPage, type FullProduct } from "@/content/products";
 import { Buying } from "@/components/blocks/Buying";
 import { BackupStrip } from "@/components/blocks/BackupStrip";
 import { Button } from "@/components/ui/Button";
@@ -12,11 +12,11 @@ import { shotSizes } from "@/components/ui/Shot";
 import { Slide } from "@/components/ui/Slide";
 
 type ProductPageProps = {
-  product: Product;
+  product: FullProduct;
 };
 
 /**
- * One template for every product. Order: hero, moments, what is inside, backup (the one
+ * The full page for a product with no website of its own yet. Order: hero, moments, what is inside, backup (the one
  * dark band), how buying works, questions, closing. A "soon" product skips moments and questions.
  */
 export function ProductPage({ product }: ProductPageProps) {
