@@ -8,23 +8,28 @@ Screenshots: 15 on Energy, Shop, Restaurant (PNG originals kept local only, not 
 Lighthouse mobile (16 Dec, before the change): Home 92, Energy 95 speed; 100 accessibility, best practice, SEO.
 
 ## Next
+0. Handed to Duet (18 Dec 2026), not started: `/energy` becomes a short page with a button to energy.asyyl.com, then the
+   whole site takes the design of energy.asyyl.com (CSS in `../asyyl-energy/site/`): Barlow Condensed + Barlow,
+   square corners, very big short titles, 3px lines, black #111, white and grey, text never grey.
 1. Founder: have a lawyer read `content/privacy.ts` before launch. Confirm "how long we keep data".
 2. Founder: send CAC number, office address and customer names (with their permission). None are on the site yet.
 3. Restaurant app sidebar says "Restaurant Manager": rename to "Asyyl Restaurant" in `../asyyl-rms`, then retake its 5 screens.
 4. When Asyyl School is ready: set `status: "ready"`, add moments, questions and screenshots.
 
-## Key decisions (16-17 Dec 2026)
+## Key decisions (16-18 Dec 2026)
+- Energy is an ONLINE system now (depot, filling station, CNG, LPG). The offline, USB and licence lines below are for
+  Shop and Restaurant only. The site still says the old thing about Energy until the work above is done.
+- Each product gets its own website later (shop.asyyl.com and so on). Then its page here becomes the same short page.
 - No Asyyl Cloud, no sync. Apps are fully offline on one Windows computer. Updates from Microsoft Store.
 - Backup: daily file copied to USB. The site says plainly the USB is the customer's job.
 - Licence: yearly or lifetime, priced by features. No setup fee. No prices (`content/buying.ts`).
 - Custom systems (`/custom`): customer's own server, they get the source code. Build fee + yearly support.
 - Never write "consulting" or buzzwords. Show the steps instead.
 - Black and white site. One accent per product, only on its page and tile (`[data-product]` in `app/globals.css`).
-  Shop #2563eb and Restaurant #e5383b are the apps' own colours. Energy amber and School green are new.
+  Shop #2563eb and Restaurant #e5383b are the apps' own colours. School green. Energy changes from amber to #ff5a3c.
 - No prices on the site. "How buying works": setup fee once + yearly licence by size (`content/buying.ts`).
 - One template for all products: `app/[product]/page.tsx` + `components/product/ProductPage.tsx`.
   New product = one entry in `content/products.ts` + its accent in `app/globals.css`.
-- Energy page claims only Depot and Filling-station features. CNG and LPG are "being added".
 
 ## Key facts
 - Dev: `npm run dev` (port 3000). Build: `npm run build` to `out/`. Preview export: `node scripts/serve-export.mjs` (port 4000).
