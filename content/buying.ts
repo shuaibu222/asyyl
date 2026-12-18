@@ -3,8 +3,8 @@
 // No setup fee and no cloud (decided 17 Dec 2026): one licence, yearly or lifetime, priced by features.
 
 export const buying = {
-  eyebrow: "How buying works",
-  headline: "One licence. Yearly or lifetime.",
+  headline: "How buying works",
+  lead: "One licence. Yearly or lifetime.",
   steps: [
     { title: "We install it", body: "Our team comes to your place, sets up the app on your computer and enters your first data." },
     { title: "We train your staff", body: "Until they use it with confidence. After that, we are one WhatsApp message away." },

@@ -8,10 +8,10 @@ import { site } from "@/content/site";
 export default function NotFound() {
   return (
     <main>
-      <Slide tone="light">
-        <Container className="grid justify-items-center gap-6 text-center">
+      <Slide tone="grey" className="!pt-[clamp(3rem,7vw,6rem)]">
+        <Container className="grid justify-items-start gap-8">
           <Headline level={1}>{site.notFound.headline}</Headline>
-          <Lead className="mx-auto">{site.notFound.body}</Lead>
+          <Lead>{site.notFound.body}</Lead>
           <Button variant="primary" href="/">{site.notFound.home}</Button>
         </Container>
       </Slide>

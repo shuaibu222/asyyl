@@ -5,6 +5,7 @@ type LeadProps = {
   className?: string;
 };
 
+/** The short line under a title: bigger than body text, never grey. */
 export function Lead({ children, className = "" }: LeadProps) {
-  return <p className={`text-lead text-[var(--ink-2)] ${className}`}>{children}</p>;
+  return <p className={`max-w-[34em] text-lead font-semibold ${className}`}>{children}</p>;
 }

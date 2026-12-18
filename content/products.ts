@@ -19,7 +19,7 @@ type ProductBase = {
   name: string;
   /** ready = on sale. soon = shown, not yet on sale (no screenshots, no questions). */
   status: "ready" | "soon";
-  /** One line for tiles and the page eyebrow: who it is for. */
+  /** One line for tiles: who it is for. */
   for: string;
 };
 
@@ -51,12 +51,12 @@ export type Product = LinkedProduct | FullProduct;
 /** Words the product template needs that are the same for every product. */
 export const productPage = {
   soon: "Coming soon",
-  modules: { ready: "What is inside", soon: "What it will do" },
+  modules: { ready: "What is inside", soon: "What is coming" },
   faq: "Questions",
   screenComing: "Screenshot coming",
   backup: {
-    eyebrow: "Your data",
-    headline: "On your computer. Copied to your USB.",
+    headline: "Your data",
+    lead: "On your computer. Copied to your USB.",
     items: [
       { title: "No internet needed", body: "Everything runs on one Windows computer at your place." },
       { title: "A backup every day", body: "The app makes a backup file on the computer every day." },
@@ -102,22 +102,22 @@ export const products: Record<ProductId, Product> = {
     },
     moments: [
       {
-        title: "Sell in seconds.",
+        title: "Fast selling",
         body: "Walk-in or customer. Cash, POS or bank. Pay now or pay later.",
         shot: screen("shop/sale", "New sale: products on the left, the current sale and payment on the right"),
       },
       {
-        title: "Stock cannot quietly disappear.",
+        title: "No missing stock",
         body: "Every stock change needs a reason. A count that does not match asks why, product by product.",
         shot: screen("shop/stock", "Stock list: what the shop has, selling price, cost and profit per product"),
       },
       {
-        title: "Every debt in one place.",
+        title: "Every debt",
         body: "What customers owe you, and what you owe suppliers. Print a statement in one click.",
         shot: screen("shop/customer-debt", "A customer page: debt now, credit left and the full statement"),
       },
       {
-        title: "Is this week better than last week?",
+        title: "Week by week",
         body: "Your strongest and weakest products, and what the business is worth since day one.",
         shot: screen("shop/reports", "Profit after costs, money in and out, what is doing better or weaker"),
       },
@@ -135,7 +135,7 @@ export const products: Record<ProductId, Product> = {
       { q: "What if the computer dies?", a: backupAnswer },
     ],
     cta: {
-      headline: "See it on your own shop.",
+      headline: "See it working",
       body: "We come to you and show it working. Then you decide.",
       label: "Talk to us on WhatsApp",
       whatsapp: whatsappLink("Hello Asyyl, I want to see Asyyl Shop for my business."),
@@ -155,22 +155,22 @@ export const products: Record<ProductId, Product> = {
     },
     moments: [
       {
-        title: "Take an order in seconds.",
+        title: "Fast orders",
         body: "Dine-in, takeaway or delivery. Extras on every plate.",
         shot: screen("restaurant/order", "Taking an order: menu on the left, the table's order and total on the right"),
       },
       {
-        title: "The kitchen sees every order.",
+        title: "Kitchen board",
         body: "Each order has its place on the kitchen board. A late order shows in red.",
         shot: screen("restaurant/kitchen", "Kitchen board: new, preparing and ready orders per table"),
       },
       {
-        title: "Every table knows its bill.",
+        title: "Tables and bills",
         body: "Dine-in pays after eating. One table can pay as separate bills.",
         shot: screen("restaurant/tables", "Tables: who is seated, open bills and what each table owes"),
       },
       {
-        title: "Stock follows every plate.",
+        title: "Stock per plate",
         body: "Each sale takes its ingredients from stock. A cancelled order puts them back.",
         shot: screen("restaurant/reports", "Sales, food cost, profit and how customers pay"),
       },
@@ -188,7 +188,7 @@ export const products: Record<ProductId, Product> = {
       { q: "What if the computer dies?", a: backupAnswer },
     ],
     cta: {
-      headline: "See it in your own restaurant.",
+      headline: "See it working",
       body: "We come to you and show it working. Then you decide.",
       label: "Talk to us on WhatsApp",
       whatsapp: whatsappLink("Hello Asyyl, I want to see Asyyl Restaurant for my business."),
@@ -214,7 +214,7 @@ export const products: Record<ProductId, Product> = {
     ],
     faq: [],
     cta: {
-      headline: "Be the first to know.",
+      headline: "Hear it first",
       body: "Leave us a message. We will tell you when Asyyl School is ready.",
       label: "Tell me when it is ready",
       whatsapp: whatsappLink("Hello Asyyl, please tell me when Asyyl School is ready."),

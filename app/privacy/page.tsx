@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Container } from "@/components/ui/Container";
 import { Headline } from "@/components/ui/Heading";
-import { Lead } from "@/components/ui/Lead";
 import { Slide } from "@/components/ui/Slide";
 import { contact } from "@/content/contact";
 import { privacy } from "@/content/privacy";
@@ -16,30 +15,34 @@ export const metadata: Metadata = {
 export default function PrivacyPage() {
   return (
     <main>
-      <Slide tone="light" className="!pt-16 md:!pt-24">
-        <Container className="grid max-w-3xl gap-14">
-          <div className="grid gap-5">
-            <Headline level={1}>{privacy.headline}</Headline>
-            <p className="text-small text-[var(--ink-2)]">{privacy.updated}</p>
-            <Lead>{privacy.lead}</Lead>
-          </div>
-          {privacy.sections.map((section) => (
-            <section key={section.title} className="grid gap-4 border-t border-[var(--line)] pt-8">
-              <Headline level={3}>{section.title}</Headline>
-              {section.body.map((line) => (
-                <p key={line} className="text-[var(--ink-2)]">{line}</p>
-              ))}
+      <Slide tone="grey" className="!pt-[clamp(3rem,7vw,6rem)]">
+        <Container className="grid gap-8">
+          <Headline level={1}>{privacy.headline}</Headline>
+          <p className="font-semibold">{privacy.updated}</p>
+          <p className="max-w-[34em] text-lead font-semibold">{privacy.lead}</p>
+        </Container>
+      </Slide>
+      <Slide tone="light">
+        <Container>
+          <div className="rows">
+            {privacy.sections.map((section) => (
+              <section key={section.title} className="grid gap-4 py-8 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] md:gap-12">
+                <Headline level={2} className="!text-h3">{section.title}</Headline>
+                <div className="grid gap-3">
+                  {section.body.map((line) => <p key={line}>{line}</p>)}
+                </div>
+              </section>
+            ))}
+            <section className="grid gap-4 py-8 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] md:gap-12">
+              <Headline level={2} className="!text-h3">{privacy.contactHeading}</Headline>
+              <p>
+                {site.legalName}, {contact.place}.{" "}
+                <a className="underline" href={`mailto:${site.contact.email}`}>{site.contact.email}</a>
+                {" · "}
+                <a className="underline" href={`tel:${site.contact.phone}`}>{site.contact.phoneDisplay}</a>
+              </p>
             </section>
-          ))}
-          <section className="grid gap-4 border-t border-[var(--line)] pt-8">
-            <Headline level={3}>{privacy.contactHeading}</Headline>
-            <p className="text-[var(--ink-2)]">
-              {site.legalName}, {contact.place}.{" "}
-              <a className="underline" href={`mailto:${site.contact.email}`}>{site.contact.email}</a>
-              {" · "}
-              <a className="underline" href={`tel:${site.contact.phone}`}>{site.contact.phoneDisplay}</a>
-            </p>
-          </section>
+          </div>
         </Container>
       </Slide>
     </main>

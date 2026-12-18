@@ -26,14 +26,14 @@ export const privacy = {
       ],
     },
     {
-      title: "What our apps keep",
+      title: "What we keep",
       body: [
         "The records your business makes in the app: for example sales, stock, customers, staff and money.",
         "The people who use the app: their name, phone number and role. Passwords and PINs are never stored as plain text.",
       ],
     },
     {
-      title: "Where it is kept",
+      title: "Where it is",
       body: [
         "Asyyl Shop and Asyyl Restaurant: only on your own computer. These apps do not send your records to us or to anyone else.",
         "They make a backup file every day and copy it to your USB drive. Keeping that USB drive safe is your job.",
@@ -43,7 +43,7 @@ export const privacy = {
       ],
     },
     {
-      title: "Who can see it",
+      title: "Who sees it",
       body: [
         "You and the people you give access to.",
         "Our team sees your records only when you ask us for help, at your place or on your computer, and only with your permission.",
@@ -52,7 +52,7 @@ export const privacy = {
       ],
     },
     {
-      title: "How long we keep it",
+      title: "How long",
       body: [
         "Asyyl Shop and Asyyl Restaurant records stay on your computer for as long as you keep them. We do not hold a copy.",
         "Asyyl Energy records stay on our server while you use it. You can take all your data out at any time.",

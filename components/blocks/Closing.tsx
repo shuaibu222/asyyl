@@ -9,18 +9,21 @@ import { Slide } from "@/components/ui/Slide";
 type ClosingProps = {
   headline: string;
   body: string;
-  tone?: "light" | "grey";
+  tone?: "light" | "grey" | "accent";
+  /** Where the button goes. WhatsApp by default. */
+  href?: string;
+  label?: string;
 };
 
-/** The last section of a page: one line, one short line, the WhatsApp button. */
-export function Closing({ headline, body, tone = "light" }: ClosingProps) {
+/** The last band of a page: a short title, one short line, one big button. */
+export function Closing({ headline, body, tone = "grey", href = site.cta.primary.href, label = site.cta.primary.label }: ClosingProps) {
   return (
     <Slide tone={tone}>
       <Container>
-        <Reveal className="mx-auto grid max-w-3xl justify-items-center gap-6 text-center">
+        <Reveal className="grid justify-items-start gap-8">
           <Headline level={2}>{headline}</Headline>
           <Lead>{body}</Lead>
-          <Button variant="primary" href={site.cta.primary.href}>{site.cta.primary.label}</Button>
+          <Button variant="primary" size="big" href={href}>{label}</Button>
         </Reveal>
       </Container>
     </Slide>

@@ -8,13 +8,13 @@ export const custom = {
     description: "Asyyl Technologies builds online systems for one company, on its own server. You get the source code. A build fee, then yearly support.",
   },
   hero: {
-    eyebrow: "Custom systems",
-    headline: "Online systems, built for your company.",
+    headline: "Custom systems",
+    tagline: "Online systems, built for your company.",
     lead: "When a ready-made app is not enough, we build the system you need. It runs on your server, and the code is yours.",
   },
   build: {
-    eyebrow: "What we build",
-    headline: "Made for how you work.",
+    headline: "What we build",
+    lead: "Made for how you work.",
     items: [
       { title: "Many branches, one system", body: "Every branch works in one place. Head office sees all of them." },
       { title: "Portals for staff or customers", body: "People sign in from a browser or a phone, from anywhere." },
@@ -22,8 +22,8 @@ export const custom = {
     ],
   },
   how: {
-    eyebrow: "How it works",
-    headline: "Five steps. No surprises.",
+    headline: "How it works",
+    lead: "Five steps. No surprises.",
     items: [
       { title: "Talk", body: "We meet, see how you work and listen to what you need." },
       { title: "Plan", body: "We write down what we will build, how long it takes and what it costs. You agree before we start." },
@@ -33,8 +33,7 @@ export const custom = {
     ],
   },
   yours: {
-    eyebrow: "Yours",
-    headline: "You own all of it.",
+    headline: "You own it",
     items: [
       { title: "Your server", body: "The system runs on a server your company owns or rents. Not ours." },
       { title: "Your code", body: "You get the full source code. Another team can work on it later." },
@@ -42,12 +41,11 @@ export const custom = {
     ],
   },
   pay: {
-    eyebrow: "How you pay",
-    headline: "A build fee. Then yearly support.",
-    lead: "The build fee depends on what we build. We agree it with you in the plan, before we start.",
+    headline: "How you pay",
+    lead: "A build fee, then yearly support. The build fee depends on what we build. We agree it with you in the plan, before we start.",
   },
   closing: {
-    headline: "Tell us what you need.",
+    headline: "Talk to us",
     body: "One message on WhatsApp. We usually reply the same day.",
   },
 } as const;

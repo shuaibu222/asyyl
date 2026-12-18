@@ -61,14 +61,14 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
       <head>
         <link
           rel="preload"
-          href="/fonts/AsyylSansDisplay-Bold.woff2"
+          href="/fonts/barlow-condensed-700-latin.woff2"
           as="font"
           type="font/woff2"
           crossOrigin="anonymous"
           fetchPriority="high"
         />
       </head>
-      <body>
+      <body data-tone="light">
         <Nav />
         {children}
         <Footer />

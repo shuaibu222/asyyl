@@ -1,4 +1,8 @@
+// Makes public/og.png, the share image, in the site's look: grey, a very big black title
+// (the home page title) in Barlow Condensed, a 3px black line, and the logo in a white box.
+// Letters are drawn as shapes with opentype.js, so the image looks the same on every computer.
 import sharp from "sharp";
+import opentype from "opentype.js";
 import { readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 
@@ -6,55 +10,30 @@ const homeSource = await readFile(new URL("../content/home.ts", import.meta.url)
 const headlineMatch = homeSource.match(/hero:\s*\{[\s\S]*?headline:\s*"([^"]+)"/);
 if (!headlineMatch) throw new Error("Could not read the home hero headline");
 
-// One line per sentence. A headline with one sentence is split into three equal word groups.
-const sentences = headlineMatch[1].split(/(?<=\.)\s+/);
+const font = opentype.parse((await readFile(new URL("../assets/fonts/BarlowCondensed-Bold.ttf", import.meta.url))).buffer);
+const text = (value, x, baseline, size) => font.getPath(value, x, baseline, size).toPathData(1);
+
+// One word per line: the titles are 1 to 3 words.
+const size = 190;
 const words = headlineMatch[1].split(" ");
-const groupSize = Math.ceil(words.length / 3);
-const lines = sentences.length > 1 ? sentences : [
-  words.slice(0, groupSize).join(" "),
-  words.slice(groupSize, groupSize * 2).join(" "),
-  words.slice(groupSize * 2).join(" "),
-];
+const title = words.map((word, index) => text(word, 66, 210 + index * 172, size)).join(" ");
 
-const escapeMarkup = (value) => value
-  .replaceAll("&", "&amp;")
-  .replaceAll("<", "&lt;")
-  .replaceAll(">", "&gt;");
+const mark = (await readFile(new URL("../public/brand/asyyl-mark.svg", import.meta.url), "utf8"))
+  .match(/<path[^>]*\/>/g)
+  .join("")
+  .replaceAll("#111318", "#111111");
 
-const fontPath = fileURLToPath(new URL("../assets/fonts/AsyylSansDisplay-Bold.ttf", import.meta.url));
-const mark = await sharp(await readFile(new URL("../public/brand/asyyl-mark-white.svg", import.meta.url)))
-  .resize({ width: 48, height: 48, fit: "inside" })
-  .png()
-  .toBuffer();
-
-const headline = await sharp({
-  text: {
-    text: `<span foreground="#ffffff">${lines.map(escapeMarkup).join("\n")}</span>`,
-    font: "Asyyl Sans Display 76",
-    fontfile: fontPath,
-    width: 1056,
-    align: "left",
-    rgba: true,
-    spacing: 6,
-  },
-}).png().toBuffer();
+const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#f2f2f2"/>
+  <path d="${title}" fill="#111111"/>
+  <rect x="72" y="486" width="1056" height="3" fill="#111111"/>
+  <rect x="72" y="518" width="220" height="72" fill="#ffffff"/>
+  <g transform="translate(94 534) scale(0.3)">${mark}</g>
+  <path d="${text("Asyyl", 156, 568, 40)}" fill="#111111"/>
+</svg>`;
 
 const outputPath = fileURLToPath(new URL("../public/og.png", import.meta.url));
-
-await sharp({
-  create: {
-    width: 1200,
-    height: 630,
-    channels: 4,
-    background: "#000000",
-  },
-})
-  .composite([
-    { input: headline, left: 72, top: 70 },
-    { input: mark, left: 72, top: 510 },
-  ])
-  .png({ compressionLevel: 9 })
-  .toFile(outputPath);
+await sharp(Buffer.from(svg)).png({ compressionLevel: 9 }).toFile(outputPath);
 
 const metadata = await sharp(outputPath).metadata();
 if (metadata.width !== 1200 || metadata.height !== 630) throw new Error("OG image dimensions are incorrect");
