@@ -1,23 +1,18 @@
 // Product pages, rendered from this data. No new page file for a new product.
 // A product with its own website (kind "linked") gets the short page (components/product/LinkedProductPage):
-// name, one sentence, a few rows and a big button to its website. Energy has one today.
-// Shop, Restaurant and School keep the full page (components/product/ProductPage) until their websites exist.
+// name, one sentence, a few rows and a big button to its website.
+// Products without a website use the full page (components/product/ProductPage).
 // A new product = one new entry here + its accent in app/globals.css.
 // Facts come from each app's own PROGRESS.md. Do not invent numbers or features.
 
-import { whatsappLink } from "@/content/site";
-
 export type Shot = { base: string; alt: string; width: number; height: number };
-
-/** A screenshot in public/screens/<path>, made by scripts/prepare-images.mjs from a 2880x1800 original. */
-const screen = (path: string, alt: string): Shot => ({ base: `/screens/${path}`, alt, width: 2880, height: 1800 });
 
 export type ProductId = "energy" | "shop" | "restaurant" | "school";
 
 type ProductBase = {
   id: ProductId;
   name: string;
-  /** ready = on sale. soon = shown, not yet on sale (no screenshots, no questions). */
+  /** ready = on sale. soon = shown, not yet on sale. */
   status: "ready" | "soon";
   /** One line for tiles: who it is for. */
   for: string;
@@ -66,9 +61,6 @@ export const productPage = {
   },
 } as const;
 
-const backupAnswer =
-  "Every day it makes a backup on the computer, and copies it to your USB drive when you shut down. Keep the USB drive safe. If it is lost, we cannot bring the backup back.";
-
 export const products: Record<ProductId, Product> = {
   energy: {
     id: "energy",
@@ -91,132 +83,57 @@ export const products: Record<ProductId, Product> = {
 
   shop: {
     id: "shop",
-    kind: "full",
+    kind: "linked",
     name: "Asyyl Shop",
     status: "ready",
     for: "Shops, supermarkets and wholesalers.",
-    hero: {
-      headline: "Know where your shop makes money.",
-      lead: "Sales, stock, debts and money in one app. Plain words. No accounting terms.",
-      shot: screen("shop/dashboard", "Sales today, profit, customer debts, and this week against last"),
-    },
-    moments: [
-      {
-        title: "Fast selling",
-        body: "Walk-in or customer. Cash, POS or bank. Pay now or pay later.",
-        shot: screen("shop/sale", "New sale: products on the left, the current sale and payment on the right"),
-      },
-      {
-        title: "No missing stock",
-        body: "Every stock change needs a reason. A count that does not match asks why, product by product.",
-        shot: screen("shop/stock", "Stock list: what the shop has, selling price, cost and profit per product"),
-      },
-      {
-        title: "Every debt",
-        body: "What customers owe you, and what you owe suppliers. Print a statement in one click.",
-        shot: screen("shop/customer-debt", "A customer page: debt now, credit left and the full statement"),
-      },
-      {
-        title: "Week by week",
-        body: "Your strongest and weakest products, and what the business is worth since day one.",
-        shot: screen("shop/reports", "Profit after costs, money in and out, what is doing better or weaker"),
-      },
-    ],
-    modules: [
-      { title: "Selling", items: ["Cash, POS and bank", "Retail and wholesale prices", "80 mm receipts", "Undo only with a reason"] },
-      { title: "Stock", items: ["Cartons and pieces", "Purchases and suppliers", "Counts and losses with reasons", "Price changes show the profit"] },
-      { title: "Money", items: ["Customer debts", "Debts to suppliers", "Expenses", "A daily check"] },
-      { title: "Owner", items: ["This week against last week", "The business since day one", "Months that lock by themselves", "Alerts for what needs you"] },
-    ],
-    faq: [
-      { q: "Does it need internet?", a: "No. It works fully offline on one Windows computer. It goes online only to get updates from Microsoft Store." },
-      { q: "We sell in cartons and in pieces.", a: "Each product can have a small unit and a big unit, with its own price." },
-      { q: "Can my staff hide a loss?", a: "Every stock change, price change and undo asks for a reason, and the owner sees it." },
-      { q: "What if the computer dies?", a: backupAnswer },
-    ],
-    cta: {
-      headline: "See it working",
-      body: "We come to you and show it working. Then you decide.",
-      label: "Talk to us on WhatsApp",
-      whatsapp: whatsappLink("Hello Asyyl, I want to see Asyyl Shop for my business."),
+    website: {
+      url: "https://shop.asyyl.com",
+      label: "Go to shop.asyyl.com",
+      lead: "Sales, stock, debts and profit in one offline Windows app.",
+      rows: [
+        { title: "Selling", body: "Cash, POS and bank payments, retail and wholesale, and sales on credit." },
+        { title: "Stock", body: "Cartons and pieces, purchases, counts and losses." },
+        { title: "Money", body: "Customer debts, supplier debts, expenses and statements." },
+        { title: "Reports", body: "Profit after expenses, how products perform and the business since day one." },
+      ],
     },
   },
 
   restaurant: {
     id: "restaurant",
-    kind: "full",
+    kind: "linked",
     name: "Asyyl Restaurant",
     status: "ready",
     for: "Restaurants, canteens and fast food.",
-    hero: {
-      headline: "From the order to the kitchen to the bill.",
-      lead: "Orders, tables, kitchen and stock in one app. Fast at the counter. Clear in the kitchen.",
-      shot: screen("restaurant/dashboard", "Sales today, sales by hour, best sellers and tables"),
-    },
-    moments: [
-      {
-        title: "Fast orders",
-        body: "Dine-in, takeaway or delivery. Extras on every plate.",
-        shot: screen("restaurant/order", "Taking an order: menu on the left, the table's order and total on the right"),
-      },
-      {
-        title: "Kitchen board",
-        body: "Each order has its place on the kitchen board. A late order shows in red.",
-        shot: screen("restaurant/kitchen", "Kitchen board: new, preparing and ready orders per table"),
-      },
-      {
-        title: "Tables and bills",
-        body: "Dine-in pays after eating. One table can pay as separate bills.",
-        shot: screen("restaurant/tables", "Tables: who is seated, open bills and what each table owes"),
-      },
-      {
-        title: "Stock per plate",
-        body: "Each sale takes its ingredients from stock. A cancelled order puts them back.",
-        shot: screen("restaurant/reports", "Sales, food cost, profit and how customers pay"),
-      },
-    ],
-    modules: [
-      { title: "Orders", items: ["Dine-in, takeaway, delivery", "Extras on every plate", "Cash, POS, transfer or split", "80 mm receipts"] },
-      { title: "Kitchen and tables", items: ["Kitchen board", "Tables and bills", "Turn pages on or off"] },
-      { title: "Stock and money", items: ["Recipes and stock", "Expenses", "Profit on food", "Profit after expenses"] },
-      { title: "Control", items: ["Staff PINs and roles", "Only chosen staff see profit", "Locks itself when left", "Daily backup to USB"] },
-    ],
-    faq: [
-      { q: "Does it need internet?", a: "No. It works fully offline on one Windows computer. It goes online only to get updates from Microsoft Store." },
-      { q: "We have no kitchen screen.", a: "Turn the kitchen board off. Orders are then done the moment they are paid." },
-      { q: "Can cashiers see our profit?", a: "No. Only the people you choose can see costs and profit." },
-      { q: "What if the computer dies?", a: backupAnswer },
-    ],
-    cta: {
-      headline: "See it working",
-      body: "We come to you and show it working. Then you decide.",
-      label: "Talk to us on WhatsApp",
-      whatsapp: whatsappLink("Hello Asyyl, I want to see Asyyl Restaurant for my business."),
+    website: {
+      url: "https://restaurant.asyyl.com",
+      label: "Go to restaurant.asyyl.com",
+      lead: "Orders, kitchen, tables, stock and profit in one offline Windows app.",
+      rows: [
+        { title: "Orders", body: "Dine-in, takeaway and delivery, with extras on each plate." },
+        { title: "Kitchen", body: "New, preparing and ready orders on one board." },
+        { title: "Tables and bills", body: "See open tables and take separate payments for each bill." },
+        { title: "Stock and profit", body: "Recipes, ingredients, food cost, expenses and profit." },
+      ],
     },
   },
 
   school: {
     id: "school",
-    kind: "full",
+    kind: "linked",
     name: "Asyyl School",
     status: "soon",
     for: "Academics, Finance and HR for nursery, primary and secondary schools.",
-    hero: {
-      headline: "The whole school office. One app.",
-      lead: "Academics, Finance and HR in one app. The new Asyyl School is being built now. It will work without internet.",
-    },
-    moments: [],
-    modules: [
-      { title: "Academics", items: ["Students, parents and classes", "Sessions and terms", "Promotion to the next class", "Scores and grades", "Report sheets on A4"] },
-      { title: "Finance", items: ["Fees for each class", "Receipts", "Who has paid, who owes"] },
-      { title: "HR", items: ["Staff records", "Salaries"] },
-    ],
-    faq: [],
-    cta: {
-      headline: "Hear it first",
-      body: "Leave us a message. We will tell you when Asyyl School is ready.",
-      label: "Tell me when it is ready",
-      whatsapp: whatsappLink("Hello Asyyl, please tell me when Asyyl School is ready."),
+    website: {
+      url: "https://school.asyyl.com",
+      label: "Go to school.asyyl.com",
+      lead: "Academics, Finance and HR in one offline Windows app for nursery, primary and secondary schools.",
+      rows: [
+        { title: "Academics", body: "Students, classes, sessions, results and report sheets." },
+        { title: "Finance", body: "School fees, receipts, income, expenses and statements." },
+        { title: "HR", body: "Staff records, career, promotions and leave." },
+      ],
     },
   },
 };

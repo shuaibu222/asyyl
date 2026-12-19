@@ -41,7 +41,7 @@ export default async function Page({ params }: Params) {
     name: product.name,
     description: linked ? product.website.lead : product.hero.lead,
     url: linked ? product.website.url : `${site.url}/${product.id}/`,
-    ...(linked ? {} : { operatingSystem: "Windows" }),
+    ...(product.id === "energy" ? {} : { operatingSystem: "Windows" }),
     applicationCategory: "BusinessApplication",
     publisher: { "@type": "Organization", name: site.legalName, url: site.url },
   };

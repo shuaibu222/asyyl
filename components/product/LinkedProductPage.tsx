@@ -1,4 +1,4 @@
-import type { LinkedProduct } from "@/content/products";
+import { productPage, type LinkedProduct } from "@/content/products";
 import { Arrow } from "@/components/ui/Arrow";
 import { Container } from "@/components/ui/Container";
 import { Headline } from "@/components/ui/Heading";
@@ -10,7 +10,7 @@ import { Slide } from "@/components/ui/Slide";
 /**
  * The short page for a product that has its own website: name, one sentence, one row for each
  * part, and a big button to the website. Prices and questions live on that website, not here.
- * Shop, Restaurant and School use it too once their own websites exist (kind "linked").
+ * Products that are coming soon keep their status on the short page.
  */
 export function LinkedProductPage({ product }: { product: LinkedProduct }) {
   const { website } = product;
@@ -19,6 +19,7 @@ export function LinkedProductPage({ product }: { product: LinkedProduct }) {
       <Slide tone="accent" className="!pt-[clamp(3rem,7vw,6rem)]">
         <Container className="grid gap-8">
           <Reveal duration={0.9} immediate className="grid gap-8">
+            {product.status === "soon" ? <p className="justify-self-start border-[3px] border-[var(--line)] px-4 py-2 font-semibold">{productPage.soon}</p> : null}
             <Headline level={1}>{product.name}</Headline>
             <Lead>{website.lead}</Lead>
           </Reveal>
@@ -29,9 +30,9 @@ export function LinkedProductPage({ product }: { product: LinkedProduct }) {
           <Reveal><Rows items={website.rows} /></Reveal>
           <a
             href={website.url}
-            className="go btn-primary min-h-24 !px-[clamp(20px,4vw,48px)] font-display text-[clamp(2rem,7vw,5rem)] leading-none font-bold"
+            className="go btn-primary min-h-24 !gap-3 !px-[clamp(20px,4vw,48px)] font-display text-[clamp(1.5rem,7vw,5rem)] leading-none font-bold sm:!gap-6 [&>svg]:size-8 sm:[&>svg]:size-12"
           >
-            {website.label}
+            <span className="min-w-0 [overflow-wrap:anywhere]">{website.label}</span>
             <Arrow size={48} />
           </a>
         </Container>
