@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     template: `%s · ${site.name}`,
   },
   description: site.description,
-  icons: { icon: "/brand/asyyl-mark.svg" },
+  icons: { icon: { url: "/brand/asyyl-icon.svg", type: "image/svg+xml" } },
   openGraph: {
     type: "website",
     locale: site.locale.replace("-", "_"),

@@ -71,7 +71,7 @@ export function ProductPage({ product }: { product: FullProduct }) {
         ))}
 
         <Section tone="grey" headline={ready ? productPage.modules.ready : productPage.modules.soon}>
-          <Reveal stagger={0.06} className="grid gap-x-10 sm:grid-cols-2 lg:grid-cols-4">
+          <Reveal stagger={0.06} className={`grid gap-x-10 sm:grid-cols-2 ${product.modules.length === 3 ? "lg:grid-cols-3" : "lg:grid-cols-4"}`}>
             {product.modules.map((module) => (
               <div key={module.title} className="grid content-start gap-4 border-t-[3px] border-[var(--line)] pt-6 pb-10">
                 <Headline level={3}>{module.title}</Headline>

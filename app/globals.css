@@ -54,7 +54,7 @@
 
 /* ---------- Tones. Every band sets its own colours. ---------- */
 :root, [data-tone="light"] { --bg: #ffffff; --ink: #111111; --line: #111111; --btn: #111111; --btn-ink: #ffffff; --btn-hover: #333333; }
-[data-tone="grey"] { --bg: #f2f2f2; --ink: #111111; --line: #111111; --btn: #111111; --btn-ink: #ffffff; --btn-hover: #333333; }
+[data-tone="grey"] { --bg: #d9d9d9; --ink: #111111; --line: #111111; --btn: #111111; --btn-ink: #ffffff; --btn-hover: #333333; }
 [data-tone="dark"] { --bg: #111111; --ink: #ffffff; --line: #ffffff; --btn: #ffffff; --btn-ink: #111111; --btn-hover: #dddddd; }
 [data-tone="accent"] { --bg: var(--accent); --ink: var(--on-accent); --line: var(--on-accent); --btn: #111111; --btn-ink: #ffffff; --btn-hover: #333333; }
 [data-tone] { background: var(--bg); color: var(--ink); }
@@ -96,9 +96,11 @@ a { color: inherit; text-underline-offset: 0.18em; }
 .btn-sm { min-height: 48px; padding: 0 24px; }
 .btn-big { min-height: 72px; padding: 0 40px; font-size: var(--text-lead); }
 
-/* The logo in a white box, as tall as the header buttons. */
+/* The flat logo follows the foreground colour on light and dark backgrounds. */
 .logo { display: inline-flex; align-items: center; gap: 12px; height: 48px; padding: 0 24px 0 16px; background: #ffffff; color: #111111; font-weight: 700; text-decoration: none; transition: background var(--duration-quick), color var(--duration-quick); }
+.logo-mark { width: 34px; height: 34px; flex: none; background: currentColor; mask: url('/brand/asyyl-mark.svg') center / contain no-repeat; }
 .logo:hover { background: #111111; color: #ffffff; }
+[data-tone="dark"] .logo { background: #111111; color: #ffffff; }
 [data-tone="dark"] .logo:hover { background: #dddddd; color: #111111; }
 
 /* Links in a nav: thick underline on hover and on the page you are on. */

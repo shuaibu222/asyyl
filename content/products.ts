@@ -200,17 +200,16 @@ export const products: Record<ProductId, Product> = {
     kind: "full",
     name: "Asyyl School",
     status: "soon",
-    for: "Nursery, primary and secondary schools.",
+    for: "Academics, Finance and HR for nursery, primary and secondary schools.",
     hero: {
       headline: "The whole school office. One app.",
-      lead: "Students, fees, results and report sheets. The new Asyyl School is being built now. It will work without internet.",
+      lead: "Academics, Finance and HR in one app. The new Asyyl School is being built now. It will work without internet.",
     },
     moments: [],
     modules: [
-      { title: "Students", items: ["Students, parents and classes", "Sessions and terms", "Promotion to the next class"] },
-      { title: "Fees", items: ["Fees for each class", "Receipts", "Who has paid, who owes"] },
-      { title: "Results", items: ["Scores and grades", "Report sheets on A4"] },
-      { title: "Staff", items: ["Staff records", "Salaries"] },
+      { title: "Academics", items: ["Students, parents and classes", "Sessions and terms", "Promotion to the next class", "Scores and grades", "Report sheets on A4"] },
+      { title: "Finance", items: ["Fees for each class", "Receipts", "Who has paid, who owes"] },
+      { title: "HR", items: ["Staff records", "Salaries"] },
     ],
     faq: [],
     cta: {

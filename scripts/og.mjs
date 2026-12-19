@@ -24,11 +24,11 @@ const mark = (await readFile(new URL("../public/brand/asyyl-mark.svg", import.me
   .replaceAll("#111318", "#111111");
 
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
-  <rect width="1200" height="630" fill="#f2f2f2"/>
+  <rect width="1200" height="630" fill="#d9d9d9"/>
   <path d="${title}" fill="#111111"/>
   <rect x="72" y="486" width="1056" height="3" fill="#111111"/>
   <rect x="72" y="518" width="220" height="72" fill="#ffffff"/>
-  <g transform="translate(94 534) scale(0.3)">${mark}</g>
+  <g transform="translate(94 531) scale(0.575)">${mark}</g>
   <path d="${text("Asyyl", 156, 568, 40)}" fill="#111111"/>
 </svg>`;
 

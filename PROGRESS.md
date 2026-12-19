@@ -1,8 +1,13 @@
 # asyyl.com: progress
 
-## Status (18 Dec 2026)
+## Status (19 Dec 2026)
 - Design now matches energy.asyyl.com: Barlow Condensed titles, Barlow text, square corners, 3px black lines,
-  black #111, white and grey, text never grey. Titles are 1 to 3 words. Footer is black.
+  black #111, white and grey #d9d9d9, text never grey. Titles are 1 to 3 words. Footer is black.
+- The shared menu and footer use the flat Asyyl shield from asyyl-quote, white on the dark footer.
+  The browser icon uses the tile from asyyl-license-studio. The share image uses the new flat mark and grey.
+- Asyyl School is coming soon, organised into Academics, Finance and HR for nursery, primary and secondary schools.
+- Part A build passed. All 10 pages (including 404) checked locally at desktop 1440px and phone 390px,
+  with Barlow fonts, updated logo and browser icon, no horizontal overflow, image failures or page errors.
 - Fonts are in the repo (public/fonts). Barlow has no naira sign and no Hausa hooked letters (ɓ ɗ ƙ ƴ),
   so a tiny "Hausa Naira" face (from the old Asyyl Sans, OFL) fills only those letters.
 - Accents only on a product's own page and tile: Energy #ff5a3c, Shop #2563eb, Restaurant #e5383b, School #30a46c.
@@ -13,6 +18,8 @@
 - Pages: Home, /custom, /energy, /shop, /restaurant, /school (coming soon), /about, /contact, /privacy, 404.
 
 ## Next
+0. Founder approved the Part A screenshots on 19 Dec 2026. Build the Shop, Restaurant and School sites
+   locally in their respective projects. Get approval before deployment or domain changes.
 1. Founder: have a lawyer read `content/privacy.ts` before launch. It now says where Energy data is kept
    (our server, one database per company, daily copy). Not decided yet: how long we keep Energy data after a customer stops.
 2. Founder: send CAC number, office address and customer names (with their permission). None are on the site yet.
