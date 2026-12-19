@@ -65,9 +65,10 @@
   Restaurant red needs pure black to pass 4.5:1. */
 :root { --accent: #111111; --on-accent: #ffffff; }
 [data-product="energy"] { --accent: #ff5a3c; --on-accent: #111111; }
-[data-product="shop"] { --accent: #2563eb; --on-accent: #ffffff; }
+[data-product="shop"] { --accent: #059669; --on-accent: #000000; }
 [data-product="restaurant"] { --accent: #e5383b; --on-accent: #000000; }
-[data-product="school"] { --accent: #30a46c; --on-accent: #111111; }
+[data-product="school"] { --accent: #9f1239; --on-accent: #ffffff; }
+[data-product="school"][data-tone="accent"], [data-product="school"] [data-tone="accent"] { --btn: #ffffff; --btn-ink: #111111; --btn-hover: #d9d9d9; }
 
 /* ---------- Base ---------- */
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
@@ -120,8 +121,8 @@ a { color: inherit; text-underline-offset: 0.18em; }
 .shot { border: 3px solid var(--line); overflow: hidden; background: var(--bg); }
 .shot img { display: block; width: 100%; height: auto; }
 
-/* A small square in the product colour: on its own tile only. */
-.mark { display: inline-block; width: 56px; height: 12px; background: var(--accent); flex: none; }
+/* Flat product marks use the same accent and shape as the product websites. */
+.mark { display: inline-block; width: 40px; height: 40px; background: var(--accent); mask-position: center; mask-size: contain; mask-repeat: no-repeat; flex: none; }
 
 /* Hero choreography begins before hydration so the first paint is never JS-gated. */
 @keyframes reveal-enter {

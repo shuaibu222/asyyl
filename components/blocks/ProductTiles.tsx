@@ -14,7 +14,7 @@ export function ProductTiles() {
           className="go group h-full min-h-64 flex-col !items-stretch border-[3px] border-[var(--line)] bg-[var(--bg)] !p-7"
         >
           <span className="flex items-center justify-between gap-3">
-            <span className="mark" aria-hidden="true" />
+            <span className="mark" style={{ maskImage: `url('/brand/products/${product.id}.svg')` }} aria-hidden="true" />
             {product.status === "soon" ? <span className="text-small font-semibold">{productPage.soon}</span> : null}
           </span>
           <span className="grid gap-3">

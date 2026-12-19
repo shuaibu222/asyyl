@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { site } from "@/content/site";
-import { products } from "@/content/products";
+import { products, type ProductId } from "@/content/products";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { Logo } from "@/components/ui/Logo";
@@ -13,12 +13,13 @@ const focusableSelector = "a[href], button:not([disabled]), [tabindex]:not([tabi
 /** The product a path belongs to, if any: its page and header take the product colour. */
 function productOf(path: string) {
   const id = path.split("/")[1];
-  return id && id in products ? id : undefined;
+  return id && Object.hasOwn(products, id) ? (id as ProductId) : undefined;
 }
 
 export function Nav() {
   const path = usePathname() ?? "/";
   const product = productOf(path);
+  const whatsappHref = product ? site.contact.productWhatsapp[product] : site.cta.primary.href;
   const [open, setOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
@@ -71,7 +72,7 @@ export function Nav() {
               {item.label}
             </a>
           ))}
-          <Button variant="primary" size="sm" href={site.cta.primary.href}>{site.cta.primary.short}</Button>
+          <Button variant="primary" size="sm" href={whatsappHref}>{site.cta.primary.short}</Button>
         </nav>
 
         <button
@@ -113,7 +114,7 @@ export function Nav() {
               ))}
             </ul>
             <div className="pt-8">
-              <Button variant="primary" href={site.cta.primary.href}>{site.cta.primary.label}</Button>
+              <Button variant="primary" href={whatsappHref}>{site.cta.primary.label}</Button>
             </div>
           </nav>
         </div>

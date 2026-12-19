@@ -27,6 +27,12 @@ export const site = {
   contact: {
     whatsappDisplay: "0814 404 5309",
     whatsappUrl: whatsappLink("Hello Asyyl, I saw asyyl.com and I want to talk about "),
+    productWhatsapp: {
+      energy: whatsappLink("Hello Asyyl, I would like to learn more about Asyyl Energy for my business."),
+      shop: whatsappLink("Hello Asyyl, I would like to see Asyyl Shop and get a quote for my business."),
+      restaurant: whatsappLink("Hello Asyyl, I would like to see Asyyl Restaurant and get a quote for my business."),
+      school: whatsappLink("Hello Asyyl, please tell me when Asyyl School is ready."),
+    },
     phone: "+2348144045309",
     phoneDisplay: "0814 404 5309",
     email: "hello@asyyl.com",

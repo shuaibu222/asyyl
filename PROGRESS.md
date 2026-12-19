@@ -10,8 +10,11 @@
   with Barlow fonts, updated logo and browser icon, no horizontal overflow, image failures or page errors.
 - Fonts are in the repo (public/fonts). Barlow has no naira sign and no Hausa hooked letters (ɓ ɗ ƙ ƴ),
   so a tiny "Hausa Naira" face (from the old Asyyl Sans, OFL) fills only those letters.
-- Accents only on a product's own page and tile: Energy #ff5a3c, Shop #2563eb, Restaurant #e5383b, School #30a46c.
-  Text on an accent is black or white at 4.5:1 or more. Restaurant red needs pure black (#000) to pass.
+- Accents match the app logos and product websites: Energy #ff5a3c, Shop #059669, Restaurant #e5383b, School #9f1239.
+  Shop and Restaurant use pure black text, School uses white text and a white WhatsApp button on maroon.
+- The four websites were checked for colours, logos, navigation and WhatsApp consistency. Home tiles now use the flat product marks matching the sites and their colours. The corporate shield remains in the main menu and footer, with the tile favicon.
+  Shop, Restaurant and School use their flat product marks in the header and white on the black footer, tile favicons, matching desktop navigation and mobile menus, and a link back to Asyyl.com. Their main-site product pages share the same WhatsApp message as each product website.
+  All four passed local desktop 1440px and phone 390px/320px checks, including logo assets, mobile menus, keyboard handling, links and button contrast.
 - All four product pages are short linked pages: name, summary, rows and a big button to the product's website.
   Energy is an online system. Shop and Restaurant are offline Windows apps. School is still coming soon.
 - Part A was approved on 19 Dec 2026 and pushed to main (`b7c2a91`). The founder approved the Part B
