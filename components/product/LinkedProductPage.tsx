@@ -30,9 +30,9 @@ export function LinkedProductPage({ product }: { product: LinkedProduct }) {
           <Reveal><Rows items={website.rows} /></Reveal>
           <a
             href={website.url}
-            className="go btn-primary min-h-24 !gap-3 !px-[clamp(20px,4vw,48px)] font-display text-[clamp(1.5rem,7vw,5rem)] leading-none font-bold sm:!gap-6 [&>svg]:size-8 sm:[&>svg]:size-12"
+            className="go btn-primary min-h-16 !gap-2 !px-3 !py-5 font-display text-[clamp(1.125rem,6vw,2.25rem)] leading-none font-bold sm:min-h-24 sm:!gap-6 sm:!px-[clamp(20px,4vw,48px)] sm:!py-8 sm:text-[clamp(2rem,7vw,5rem)] [&>svg]:size-6 sm:[&>svg]:size-12"
           >
-            <span className="min-w-0 [overflow-wrap:anywhere]">{website.label}</span>
+            <span className="whitespace-nowrap">{website.label}</span>
             <Arrow size={48} />
           </a>
         </Container>

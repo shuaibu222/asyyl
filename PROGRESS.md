@@ -1,6 +1,7 @@
 # asyyl.com: progress
 
 ## Status (19 Dec 2026)
+- Responsive cleanup (20 Dec 2026): the four linked product buttons fit on one line at 320, 360, 390, 480, 640, 768 and 1440px. Main static build and local browser checks passed.
 - Design now matches energy.asyyl.com: Barlow Condensed titles, Barlow text, square corners, 3px black lines,
   black #111, white and grey #d9d9d9, text never grey. Titles are 1 to 3 words. Footer is black.
 - The shared menu and footer use the flat Asyyl shield from asyyl-quote, white on the dark footer.
